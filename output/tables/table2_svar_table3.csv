@@ -1,0 +1,6 @@
+"outcome","table2_svar_t","table2_svar_p","table3_F","table3_p"
+"GDP",-0.01,0.99,2.21,0.065
+"GDP per capita",-0.05,0.96,2.54,0.038
+"Total employment",-0.76,0.45,1.04,0.383
+"Manufacturing employment",-0.3,0.76,0.82,0.51
+"Emissions",1.12,0.26,0.56,0.693

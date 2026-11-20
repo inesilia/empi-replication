@@ -1,0 +1,6 @@
+"outcome","t_stat","p_value"
+"GDP",0.02,0.99
+"GDP per capita",0.07,0.95
+"Total employment",-0.22,0.83
+"Manufacturing employment",-2.54,0.01
+"Emissions",-0.75,0.46
