@@ -1,0 +1,7 @@
+"sample","outcome","twfe_att","twfe_se","twfe_trend_att","twfe_trend_se","cs_att","cs_se","cs_avg_e0_6","cs_avg_e0_6_se","pretrend_p","n_treated","n_never","dropped_no_preperiod","mean_rate_sw_treated","cs_implied_40usd_30pct"
+"All taxes","Emissions, taxed sectors",3.474,4.451,1.635,5.438,0.978,5.188,3.514,2.577,0.104,13,16,"FIN POL",10.252,4.113
+"All taxes","Real GDP",0.005,4.295,-2.413,3.791,2.297,4.107,1.831,2.477,0.199,15,16,"",8.914,2.465
+"All taxes","Total employment",-1.56,2.952,-4.073,2.221,-0.76,2.75,0.894,1.759,0.342,11,16,"FIN NOR POL SWE",5.611,1.912
+"Meaningful taxes only (>= $5 share-weighted)","Emissions, taxed sectors",5.824,6.295,2.83,5.281,-2.26,6.037,1.894,2.949,0.264,9,16,"FIN",13.869,1.639
+"Meaningful taxes only (>= $5 share-weighted)","Real GDP",-2.104,4.174,-3.978,4.719,-0.143,4.345,-0.282,2.578,0.298,10,16,"",12.624,-0.268
+"Meaningful taxes only (>= $5 share-weighted)","Total employment",2.529,2.874,-4.033,2.702,0.773,3.151,1.499,2.191,0.41,7,16,"FIN NOR SWE",8.008,2.247
