@@ -23,14 +23,18 @@ empi/
 │   ├── 02_main_results/
 │   │   ├── 00_lp_functions.R              local-projection estimator, IRFs, plots
 │   │   ├── 01_tax_rates_and_event_study.R Fig 1, Fig 2, Fig A1-A3
-│   │   └── 02_local_projections.R         Fig 3, 5, 6, 7, 10 and Table 2
-│   └── 03_extension/                      extension (see below)
+│   │   ├── 02_local_projections.R         Fig 3, 5, 6, 7, 10 and Table 2 (LP)
+│   │   └── 03_svar.R                      Fig 4b, Table 2 (SVAR), Table 3
+│   └── 03_extension/
+│       └── 01_staggered_did.R             staggered DiD: TWFE, TWFE + trends, Callaway-Sant'Anna
 ├── data/
 │   ├── raw/                               original data from the replication package
 │   └── clean/                             created by 01_clean_data.R
 └── output/
     ├── figures/                           Fig_*.pdf
-    └── tables/                            lp_results.csv, table2_LP_full_sample.csv
+    └── tables/                            lp_results.csv, table2_LP_full_sample.csv,
+                                           table2_svar_table3.csv, svar_gdp_D.csv,
+                                           ext_did_results.csv, ext_event_study.csv
 ```
 
 ## Raw data (`data/raw/`)
@@ -56,7 +60,8 @@ All files come from the authors' replication package; keep the original file nam
 | `names.do`, `ctax.do`, `emisson_2018.do`, `employment.do`, `gdp.do`, `merge_and_calculate_2018.do` | `01_clean/01_clean_data.R` (sections 1–6) |
 | `EUctax_figures_1.do` | `02_main_results/01_tax_rates_and_event_study.R` |
 | `EUctax_figures_2.do` (LP part), `EUctax_IRF_CIRF_lin_fig.do` | `02_main_results/00_lp_functions.R`, `02_local_projections.R` |
-| `EUctax_figures_2.do` (SVAR part), `EUctax_figures_2a.do`, `EUctax_figures_3.do` | not replicated (SVAR, Fig A4, nonlinear appendix figures) |
+| `EUctax_figures_2.do` (SVAR part, program `varirf`) | `02_main_results/03_svar.R` |
+| `EUctax_figures_2a.do`, `EUctax_figures_3.do` | not replicated (Fig A4, nonlinear appendix figures) |
 
 ## Verification
 
@@ -73,6 +78,12 @@ All files come from the authors' replication package; keep the original file nam
   | Emissions after 6 years, restricted (Fig 10b) | −3.9, CI (−7.5, −0.3) | −3.9, CI (−7.5, −0.3) |
   | GDP growth in year 2, restricted (Fig 3b) | 0.3 | 0.29 |
   | Employment growth in year 2, restricted (Fig 6b) | 0.4 | 0.39 |
+  | Table 3, Granger F: GDP / GDP pc / total emp. / manuf. emp. / emissions | 2.21 / 2.54 / 1.04 / 0.82 / 0.56 | 2.21 / 2.54 / 1.04 / 0.82 / 0.56 |
+  | Table 2, SVAR, t-stat (same order) | −0.01 / −0.05 / −0.75 / −0.30 / 1.07 | −0.01 / −0.05 / −0.76 / −0.30 / 1.12 |
+
+  The SVAR standard errors come from a parametric bootstrap; R and Stata draw
+  different random numbers even with the same seed, so the SVAR t-statistics
+  differ slightly. Point estimates and Table 3 do not depend on the bootstrap.
 
 ## Issues found in the original code
 
@@ -91,6 +102,18 @@ Replicated as-is by default and documented in the code comments:
 5. The emissions event study (Fig A3) uses log levels, although the code labels it
    as a growth rate.
 
+## Extension: staggered difference-in-differences
+
+`code/03_extension/01_staggered_did.R` treats carbon-tax adoption as a binary,
+staggered event and estimates its effect on emissions, GDP and employment with
+(1) two-way fixed effects, (2) two-way fixed effects with country-specific
+linear trends, and (3) Callaway & Sant'Anna (2021) with never-taxed countries
+as controls. Standard errors are clustered by country (TWFE) or from a
+country-level cluster bootstrap (Callaway-Sant'Anna). The Callaway-Sant'Anna
+estimator is coded by hand; if the `did` package is installed, the script
+compares the two at the end.
+
 ## Software
 
-R 4.x with dplyr, tidyr, readxl, here, ggplot2, haven.
+R 4.x with dplyr, tidyr, readxl, here, ggplot2, haven (optional: did, for the cross-check).
+
