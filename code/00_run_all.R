@@ -13,5 +13,5 @@ source(here("code", "02_main_results", "01_tax_rates_and_event_study.R"))
 source(here("code", "02_main_results", "02_local_projections.R"))
 source(here("code", "02_main_results", "03_svar.R"))
 
-# 3. Extension (to come)
-# source(here("code", "03_extension", "..."))
+# 3. Extension: staggered difference-in-differences (about 1 minute, bootstrap)
+source(here("code", "03_extension", "01_staggered_did.R"))
