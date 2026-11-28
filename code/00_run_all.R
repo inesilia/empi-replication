@@ -15,3 +15,6 @@ source(here("code", "02_main_results", "03_svar.R"))
 
 # 3. Extension: staggered difference-in-differences (about 1 minute, bootstrap)
 source(here("code", "03_extension", "01_staggered_did.R"))
+
+# 4. Robustness of the main result (section 5.2): leave-one-out, placebo leads, clustered SEs
+source(here("code", "03_extension", "01_robustness.R"))
