@@ -1,7 +1,9 @@
 # Replication: Metcalf & Stock (2023), "The Macroeconomic Impact of Europe's Carbon Taxes"
 
 *American Economic Journal: Macroeconomics* 15(3), 265–286.
-Replication in R of the authors' Stata package (Empirical Methods, UZH, HS 2026).
+Replication in R of the authors' Stata package, by Felicia Krönig, David Preda,
+Sylvia Sanders and Katharina Wenzl (Empirical Methods, University of Zurich,
+HS 2026, Problem Sets 3 and 4).
 
 ## How to run
 
@@ -10,7 +12,23 @@ Replication in R of the authors' Stata package (Empirical Methods, UZH, HS 2026)
    ```r
    install.packages(c("dplyr", "tidyr", "readxl", "here", "ggplot2", "haven"))
    ```
-3. Source `code/00_run_all.R`. The full run takes under a minute.
+3. Source `code/00_run_all.R`. It runs every script in order, from the raw data
+   to all figures and tables in the report. The full run takes a few minutes
+   (mostly the bootstrap in the extension).
+
+Run order (as in `00_run_all.R`):
+
+| Step | Script | Produces |
+|---|---|---|
+| 1 | `01_clean/01_clean_data.R` | `data/clean/ctax_AEJM.rds` |
+| 2 | `02_main_results/01_tax_rates_and_event_study.R` | Fig 1, Fig 2, Fig A1–A3 |
+| 3 | `02_main_results/02_local_projections.R` | Fig 3, 5, 6, 7, 10; `lp_results.csv`, `table2_LP_full_sample.csv` |
+| 4 | `02_main_results/03_svar.R` | Fig 4b; `table2_svar_table3.csv` |
+| 5 | `02_main_results/04_report_tables.R` | `table1_replication.tex` (report Table 1) |
+| 6 | `03_extension/01_staggered_did.R` | `ext_*.pdf`, `ext_did_results.csv` |
+| 7 | `03_extension/02_report_table.R` | `table2_extension.tex` (report Table 2) |
+| 8 | `03_extension/03_robustness.R` | `table3_robustness.tex` (report Table 3), `Fig_R1_robustness.pdf` |
+| 9 | end of `00_run_all.R` | `output/session_info.txt` (R and package versions) |
 
 ## Folder structure
 
@@ -24,17 +42,25 @@ empi/
 │   │   ├── 00_lp_functions.R              local-projection estimator, IRFs, plots
 │   │   ├── 01_tax_rates_and_event_study.R Fig 1, Fig 2, Fig A1-A3
 │   │   ├── 02_local_projections.R         Fig 3, 5, 6, 7, 10 and Table 2 (LP)
-│   │   └── 03_svar.R                      Fig 4b, Table 2 (SVAR), Table 3
+│   │   ├── 03_svar.R                      Fig 4b, Table 2 (SVAR), Table 3
+│   │   └── 04_report_tables.R             report Table 1 (LaTeX)
 │   └── 03_extension/
-│       └── 01_staggered_did.R             staggered DiD: TWFE, TWFE + trends, Callaway-Sant'Anna
+│       ├── 01_staggered_did.R             staggered DiD: TWFE, TWFE + trends, Callaway-Sant'Anna
+│       ├── 02_report_table.R              report Table 2 (LaTeX)
+│       └── 03_robustness.R                robustness (section 5.2): clustered SEs,
+│                                          leave-one-out, placebo leads; report Table 3
+├── docs/                                  [describe: e.g. report PDF, paper, assignment]
 ├── data/
 │   ├── raw/                               original data from the replication package
 │   └── clean/                             created by 01_clean_data.R
 └── output/
     ├── figures/                           Fig_*.pdf
-    └── tables/                            lp_results.csv, table2_LP_full_sample.csv,
-                                           table2_svar_table3.csv, svar_gdp_D.csv,
-                                           ext_did_results.csv, ext_event_study.csv
+    ├── tables/                            lp_results.csv, table2_LP_full_sample.csv,
+    │                                      table2_svar_table3.csv, svar_gdp_D.csv,
+    │                                      ext_did_results.csv, ext_event_study.csv,
+    │                                      table1_replication.tex, table2_extension.tex,
+    │                                      table3_robustness.tex (used in the report)
+    └── session_info.txt                   R and package versions of the last run
 ```
 
 ## Raw data (`data/raw/`)
@@ -113,7 +139,28 @@ country-level cluster bootstrap (Callaway-Sant'Anna). The Callaway-Sant'Anna
 estimator is coded by hand; if the `did` package is installed, the script
 compares the two at the end.
 
+## Robustness
+
+`code/03_extension/03_robustness.R` changes one element of the main local
+projection at a time: standard errors clustered by country, dropping countries
+whose tax misses the measured sectors (ESP, GBR, LVA), dropping 1990–1994 or
+2008–2013, leaving out one taxed country or one six-year window at a time, and a
+placebo test with future tax changes. Results are in report Table 3.
+
 ## Software
 
-R 4.x with dplyr, tidyr, readxl, here, ggplot2, haven (optional: did, for the cross-check).
+R (4.3 or newer) with the packages dplyr, tidyr, readxl, here, ggplot2 and haven
+(optional: did, for the cross-check in the extension). The exact R and package
+versions used for the results are written to `output/session_info.txt` every time
+`00_run_all.R` runs.
 
+## Reproducibility
+
+- Raw data in `data/raw/` are never modified; all cleaning happens in
+  `01_clean_data.R`, which writes to `data/clean/`.
+- All paths are relative to the project root via `here()`.
+- Every figure and table in the report is written by a script to `output/`.
+- Random seeds are fixed for the SVAR bootstrap (`03_svar.R`, seed 3122020, as in
+  the authors' code) and the difference-in-differences bootstrap
+  (`01_staggered_did.R`, seed 20261124). The local projections involve no
+  randomness.
