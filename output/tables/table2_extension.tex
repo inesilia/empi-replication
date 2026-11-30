@@ -1,0 +1,28 @@
+\begin{table}[H]
+\centering
+\caption{Staggered difference-in-differences: effect of introducing a carbon tax}
+\label{tab:extension}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+ & TWFE & TWFE + & C--S avg. & C--S scaled & LP (paper) & Pre-trend \\
+ &  & trends & years 0--6 & \$40, 30\% & year 6 & $p$-value \\
+\midrule
+Emissions, taxed sectors & $3.47$ & $1.64$ & $3.51$ & $4.11$ & $-3.89^{**}$ & 0.10 \\
+ & (4.45) & (5.44) & (2.58) & (3.02) & (1.84) & \\[2pt]
+Real GDP & $0.01$ & $-2.41$ & $1.83$ & $2.46$ & $-0.36$ & 0.20 \\
+ & (4.29) & (3.79) & (2.48) & (3.33) & (0.72) & \\[2pt]
+Total employment & $-1.56$ & $-4.07^{*}$ & $0.89$ & $1.91$ & $-0.02$ & 0.34 \\
+ & (2.95) & (2.22) & (1.76) & (3.76) & (0.93) & \\
+\bottomrule
+\end{tabular}
+
+  \tablenotes{Effects of carbon-tax adoption in percent. (1)--(2): country and
+  year fixed effects, (2) with country-specific linear trends; standard errors
+  clustered by country. (3): \citet{callaway2021}, average effect 0--6 years after
+  adoption, cluster-bootstrap standard errors. (4): (3) rescaled to a \$40 tax
+  covering 30\% of emissions, assuming proportional effects. (5): Table~\ref{tab:main}.
+  (6): joint test of zero effects in years $-5$ to $-2$. $^{***}p<0.01$,
+  $^{**}p<0.05$, $^{*}p<0.1$.}
+\end{table}
