@@ -5,6 +5,11 @@ Replication in R of the authors' Stata package, by Felicia Krönig, David Preda,
 Sylvia Sanders and Katharina Wenzl (Empirical Methods, University of Zurich,
 HS 2026, Problem Sets 3 and 4).
 
+## Original replication package
+This project builds on the authors' replication package (Stata code and raw data):
+Metcalf, Gilbert E., and James H. Stock (2023). Replication data for: The Macroeconomic Impact of Europe's Carbon Taxes. Nashville, TN: American Economic Association; Ann Arbor, MI: Inter-university Consortium for Political and Social Research. https://doi.org/10.3886/E164521V1
+All raw data in data/raw/ come from this package, and our R code translates the authors' Stata do-files (see "Mapping from the authors' Stata code" below).
+
 ## How to run
 
 1. Open `empi.Rproj` in RStudio (so that `here()` finds the project root).
