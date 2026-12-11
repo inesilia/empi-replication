@@ -1,0 +1,95 @@
+/* =====================================================================
+   PS4 Carbon Tax Website · Design tokens   (v1.0 · 8 Dec 2026)
+   Owner: Design System thread. Spec: docs/DESIGN_SYSTEM.md
+   Values from the approved identity (handover 02 §7). Tokens live on
+   .ps4-root (not :root) so nothing leaks into the host template.
+   Contrast ratios are WCAG 2.1, text on the named background.
+   ===================================================================== */
+.ps4-root {
+  /* ---- Climate / emissions / planet (teal) ---- */
+  --ps4-climate-fill: #E1F5EE;
+  --ps4-climate:      #0F6E56;   /* 6.2:1 on white, 5.5:1 on fill */
+  --ps4-climate-ink:  #085041;   /* 8.3:1 on fill */
+
+  /* ---- Economy / GDP / jobs / wallet (blue); also the UI accent ---- */
+  --ps4-economy-fill: #E6F1FB;
+  --ps4-economy:      #185FA5;   /* 6.5:1 on white, 5.7:1 on fill */
+  --ps4-economy-ink:  #0C447C;   /* 8.6:1 on fill */
+  --ps4-economy-alt:  #378ADD;   /* 2nd economy series (jobs beside GDP), graphics only */
+
+  /* ---- Summary, uncertainty, doubts (amber) ---- */
+  --ps4-doubt-fill:   #FAEEDA;
+  --ps4-doubt-line:   #EF9F27;   /* decorative border only (2.2:1), never the only cue */
+  --ps4-doubt:        #854F0B;   /* fulcrum, "?" — 5.9:1 on fill */
+  --ps4-doubt-ink-2:  #633806;   /* secondary text on fill — 8.7:1 */
+  --ps4-doubt-ink:    #412402;   /* body text on fill — 12.4:1 */
+  --ps4-doubt-hover:  #F5E2C2;
+
+  /* ---- Neutral ---- */
+  --ps4-neutral-fill: #F1EFE8;
+  --ps4-neutral-line: #D3D1C7;   /* decorative hairlines */
+  --ps4-neutral-ink:  #5F5E5A;   /* secondary text — 6.5:1 white, 5.6:1 fill */
+  --ps4-control-line: #7D7B73;   /* borders of controls — 4.2:1 white, 3.7:1 fill (WCAG 1.4.11) */
+  --ps4-untaxed-fill: #E4E2DA;   /* map/lottery: no tax */
+
+  /* ---- Surfaces and ink ---- */
+  --ps4-surface:      #FFFFFF;
+  --ps4-surface-alt:  #F8F7F3;   /* alternating section background */
+  --ps4-ink:          #1F1E1B;   /* primary text, CTA fill — 16.7:1 */
+  --ps4-ink-hover:    #3A3934;
+  --ps4-line:         rgba(0,0,0,.10);
+  --ps4-line-strong:  rgba(0,0,0,.18);
+  --ps4-beam:         rgba(0,0,0,.42);  /* scale beam and post */
+  --ps4-focus:        #185FA5;
+
+  /* ---- Quiz / feedback ---- */
+  --ps4-easy-fill:   #EAF3DE; --ps4-easy-ink:   #3B6D11;  /* 5.4:1 */
+  --ps4-medium-fill: #FAEEDA; --ps4-medium-ink: #854F0B;  /* 5.9:1 */
+  --ps4-hard-fill:   #FCEBEB; --ps4-hard-ink:   #A32D2D;  /* 6.1:1 */
+
+  /* ---- Typography ---- */
+  --ps4-font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --ps4-weight-regular: 400;
+  --ps4-weight-medium:  500;
+  --ps4-text-hero:  clamp(28px, 1.6vw + 22px, 32px);
+  --ps4-text-h2:    clamp(22px, 0.5vw + 20px, 24px);
+  --ps4-text-h3:    18px;
+  --ps4-text-lead:  18px;
+  --ps4-text-body:  16px;
+  --ps4-text-small: 14px;
+  --ps4-text-micro: 12px;   /* never smaller */
+  --ps4-leading-body: 1.5;
+  --ps4-leading-head: 1.2;
+
+  /* ---- Space (4px base) ---- */
+  --ps4-space-1: 4px;  --ps4-space-2: 8px;  --ps4-space-3: 12px; --ps4-space-4: 16px;
+  --ps4-space-5: 24px; --ps4-space-6: 32px; --ps4-space-7: 48px; --ps4-space-8: 64px; --ps4-space-9: 96px;
+
+  /* ---- Layout ---- */
+  --ps4-measure: 720px;
+  --ps4-wide:    960px;
+  --ps4-gutter:  clamp(16px, 4vw, 32px);
+  --ps4-section-gap: var(--ps4-space-8);   /* 96px on ≥900px, set below */
+
+  /* ---- Shape ---- */
+  --ps4-radius-card:    12px;
+  --ps4-radius-control: 8px;
+  --ps4-radius-pill:    999px;
+  --ps4-border:   1px;
+  --ps4-hairline: 0.5px;
+  --ps4-target:   44px;  /* minimum touch target */
+
+  /* ---- Motion (handover 02 §8) ---- */
+  --ps4-ease:       cubic-bezier(.4, 0, .2, 1);
+  --ps4-dur-fast:   150ms;
+  --ps4-dur:        250ms;   /* screen fades */
+  --ps4-dur-beam:   800ms;   /* landing sway transition */
+  --ps4-sway-deg:   3;       /* read by JS */
+  --ps4-sway-ms:    1100;    /* read by JS */
+  --ps4-wobble-deg: 2.5deg;
+  --ps4-wobble-dur: 1.5s;
+
+  /* ---- Layers ---- */
+  --ps4-z-dock: 40;
+}
+@media (min-width: 900px) { .ps4-root { --ps4-section-gap: var(--ps4-space-9); } }

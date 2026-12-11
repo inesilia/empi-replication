@@ -1,0 +1,56 @@
+/* =====================================================================
+   Field Notes skin for the quiz (Field Notes design).
+   The quiz itself (questions, answers, logic, tests) is unchanged: this
+   file only maps the tokens to the Field Notes palette and restyles
+   a few elements. Scope: .fg-quizskin (set on the .ps4-root wrapper).
+   ===================================================================== */
+.fg-quizskin.ps4-root {
+  --ps4-surface: var(--fg-paper);
+  --ps4-surface-alt: var(--fg-paper);
+  --ps4-ink: var(--fg-ink-900);
+  --ps4-ink-hover: var(--fg-ink-700);
+  --ps4-neutral-ink: var(--fg-ink-600);
+  --ps4-line: var(--fg-ink-200);
+  --ps4-line-strong: var(--fg-ink-200);
+  --ps4-control-line: var(--fg-ink-700);
+  --ps4-focus: var(--fg-sky-700);
+  --ps4-font-sans: var(--fg-sans);
+  --ps4-climate: var(--fg-sage-700); --ps4-climate-ink: var(--fg-sage-700); --ps4-climate-fill: var(--fg-sage-50);
+  --ps4-economy: var(--fg-sky-700); --ps4-economy-ink: var(--fg-sky-700); --ps4-economy-fill: var(--fg-sky-50);
+  --ps4-doubt: var(--fg-clay-700); --ps4-doubt-ink: var(--fg-clay-700); --ps4-doubt-fill: var(--fg-clay-50);
+  --ps4-easy-ink: var(--fg-sage-700); --ps4-easy-fill: var(--fg-sage-50);
+  --ps4-medium-ink: var(--fg-sun-700); --ps4-medium-fill: var(--fg-sun-50);
+  --ps4-hard-ink: var(--fg-clay-700); --ps4-hard-fill: var(--fg-clay-50);
+  --ps4-radius-card: 0; --ps4-radius-control: var(--fg-radius);
+  background: var(--fg-paper);
+  font-family: var(--fg-sans);
+}
+/* headings speak in the serif voice */
+.fg-quizskin .ps4-h2 { font-family: var(--fg-serif); font-weight: 300; font-size: var(--fg-fs-title); letter-spacing: -.012em; }
+.fg-quizskin .ps4-eyebrow { display: none; } /* host provides navigation; no eyebrow labels */
+.fg-quizskin .ps4-lead { font-family: var(--fg-serif); font-size: var(--fg-fs-lead); color: var(--fg-text-2); }
+.fg-quizskin .ps4-quiz__title { font-family: var(--fg-serif); font-weight: 400 !important; font-size: 1.45rem; line-height: 1.2; }
+/* questions: no cards, a margin with a small drawing instead of a coloured rule */
+.fg-quizskin .ps4-quiz__q { border: 0 !important; border-top: 1px solid var(--fg-ink-200) !important; padding: var(--fg-s5) 0 0 !important; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0 var(--fg-s5); }
+.fg-quizskin .ps4-quiz__q > .fg-qz__art { grid-column: 1; grid-row: 1; }
+.fg-quizskin .ps4-quiz__q > article { grid-column: 2; grid-row: 1; min-width: 0; }
+.fg-quizskin .fg-qz__art svg { width: 5.5rem; height: 5.5rem; display: block; }
+.fg-quizskin .fg-qz__steps { display: flex; gap: 3px; margin-top: .35rem; }
+.fg-quizskin .fg-qz__steps i { width: 1.4rem; height: 4px; border-radius: 2px; background: var(--fg-ink-200); }
+.fg-quizskin .fg-qz__steps i.on { background: var(--fg-ink-900); }
+.fg-quizskin .ps4-badge { background: none !important; border: 0 !important; padding: 0 !important; font-size: var(--fg-fs-note); font-weight: 500; }
+.fg-quizskin .ps4-quiz__toggle-hint { color: var(--fg-text-2) !important; font-family: var(--fg-serif); font-style: italic; }
+.fg-quizskin .ps4-quiz__context { font-family: var(--fg-serif); font-size: 1.1rem; line-height: 1.55; max-width: 40rem; }
+.fg-quizskin .ps4-quiz__prompt { font-weight: 500; }
+.fg-quizskin .ps4-quiz__option { border-radius: 999px !important; }
+.fg-quizskin .ps4-btn { border-radius: var(--fg-radius); font-family: var(--fg-sans); }
+.fg-quizskin .ps4-quiz__check { background: var(--fg-sun-100) !important; color: var(--fg-ink-900) !important; border: 1px solid var(--fg-ink-900) !important; }
+.fg-quizskin .ps4-quiz__check:hover { background: var(--fg-sun-200) !important; }
+.fg-quizskin .ps4-quiz__model { background: var(--fg-sun-50) !important; border: 0 !important; border-left: 2px solid var(--fg-sun-200) !important; border-radius: 0 !important; }
+.fg-quizskin .ps4-quiz__model-title { font-family: var(--fg-serif); font-style: italic; }
+@media (max-width: 640px) {
+  .fg-quizskin .ps4-quiz__q { grid-template-columns: 1fr; }
+  .fg-quizskin .ps4-quiz__q > .fg-qz__art { display: flex; align-items: end; gap: .8rem; }
+  .fg-quizskin .fg-qz__art svg { width: 3.6rem; height: 3.6rem; }
+  .fg-quizskin .ps4-quiz__q > article { grid-column: 1; grid-row: 2; }
+}

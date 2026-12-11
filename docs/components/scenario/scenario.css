@@ -1,0 +1,16 @@
+/* Field Notes: scenario strip, the introduction of "Did emissions fall?". All selectors under .fg-sn. */
+.fg-sn .fg-sn__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--fg-s3) clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.fg-sn .fg-sn__lead { font-family: var(--fg-serif); font-size: var(--fg-fs-lead); line-height: 1.45; margin: 0; max-width: 34rem; }
+.fg-sn .fg-sn__fig { margin: 0; }
+.fg-sn .fg-sn__fig svg { display: block; width: 100%; max-width: 470px; height: auto; }
+.fg-sn .b { fill: var(--fg-paper); stroke: var(--fg-ink-700); stroke-width: 1; }
+.fg-sn .b.on { fill: var(--fg-sun-50); stroke: var(--fg-sun-700); }
+.fg-sn .h { stroke: var(--fg-sun-500); stroke-width: 1.4; }
+.fg-sn .br { fill: none; stroke: var(--fg-ink-400); stroke-width: 1; }
+.fg-sn .tag path { fill: var(--fg-sun-100); stroke: var(--fg-ink-700); stroke-width: 1; }
+.fg-sn .tag text { font: 600 13px var(--fg-sans); fill: var(--fg-text); text-anchor: middle; }
+.fg-sn .fg-sn__keys { display: grid; grid-template-columns: 30fr 70fr; max-width: 470px; font-size: var(--fg-fs-note); color: var(--fg-text-3); margin: .1rem 0 var(--fg-s2); }
+.fg-sn .fg-sn__keys .on { color: var(--fg-sun-700); font-weight: 600; padding-right: .4rem; }
+.fg-sn .fg-sn__keys span:last-child { text-align: center; }
+.fg-sn .fg-sn__eq { font-family: var(--fg-serif); font-style: italic; font-size: 1.1rem; color: var(--fg-text-2); }
+@media (max-width: 760px) { .fg-sn .fg-sn__row { grid-template-columns: 1fr; } }

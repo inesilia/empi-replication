@@ -1,0 +1,224 @@
+/* =====================================================================
+   PS4 Carbon Tax Website · Base styles and shared UI primitives (v1.0)
+   Requires ps4-tokens.css. Everything is scoped under .ps4-root:
+   no bare element selectors reach the host page.
+   ===================================================================== */
+.ps4-root {
+  font-family: var(--ps4-font-sans);
+  font-size: var(--ps4-text-body);
+  line-height: var(--ps4-leading-body);
+  font-weight: var(--ps4-weight-regular);
+  color: var(--ps4-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv11";    /* Inter: single-storey a; ignored by other fonts */
+}
+.ps4-root *, .ps4-root *::before, .ps4-root *::after { box-sizing: border-box; }
+.ps4-root :where(h1, h2, h3, h4, p, figure, blockquote, ul, ol, dl, dd) { margin: 0; }
+.ps4-root :where(h1, h2, h3, h4) { font-weight: var(--ps4-weight-medium); line-height: var(--ps4-leading-head); letter-spacing: -0.012em; text-wrap: balance; }
+.ps4-root :where(p) { text-wrap: pretty; }
+.ps4-root :where(b, strong) { font-weight: var(--ps4-weight-medium); }
+.ps4-root :where(button, input, select, textarea) { font: inherit; color: inherit; letter-spacing: inherit; }
+.ps4-root :where(svg) { overflow: visible; }
+.ps4-root .ps4-num, .ps4-root :where(table, .ps4-chip) { font-variant-numeric: tabular-nums; }
+.ps4-root .ps4-num { white-space: nowrap; }
+
+/* ---------- Layout ---------- */
+.ps4-wrap { max-width: calc(var(--ps4-measure) + 2 * var(--ps4-gutter)); margin-inline: auto; padding-inline: var(--ps4-gutter); }
+.ps4-wrap--wide { max-width: calc(var(--ps4-wide) + 2 * var(--ps4-gutter)); }
+.ps4-section { padding-block: var(--ps4-section-gap); scroll-margin-top: var(--ps4-space-4); }
+.ps4-section--alt { background: var(--ps4-surface-alt); }
+.ps4-section:focus { outline: none; }
+
+/* ---------- Section heading block ---------- */
+.ps4-eyebrow { display: flex; align-items: center; gap: var(--ps4-space-2); font-size: var(--ps4-text-small); color: var(--ps4-neutral-ink); margin-bottom: var(--ps4-space-3); }
+.ps4-stepnum {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--ps4-economy-fill); color: var(--ps4-economy);
+  font-size: var(--ps4-text-small); font-weight: var(--ps4-weight-medium); line-height: 1;
+}
+.ps4-hero { font-size: var(--ps4-text-hero); }
+.ps4-h2 { font-size: var(--ps4-text-h2); }
+.ps4-h3 { font-size: var(--ps4-text-h3); }
+.ps4-lead { font-size: var(--ps4-text-lead); color: var(--ps4-neutral-ink); margin-top: var(--ps4-space-2); max-width: 60ch; line-height: 1.45; }
+.ps4-small { font-size: var(--ps4-text-small); }
+.ps4-muted { color: var(--ps4-neutral-ink); }
+
+/* ---------- Buttons ---------- */
+.ps4-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ps4-space-2);
+  min-height: var(--ps4-target); padding: 10px 16px; border-radius: var(--ps4-radius-control);
+  border: var(--ps4-border) solid var(--ps4-control-line); background: var(--ps4-surface); color: var(--ps4-ink);
+  font-size: var(--ps4-text-small); font-weight: var(--ps4-weight-medium); line-height: 1.2;
+  cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--ps4-dur-fast) var(--ps4-ease), border-color var(--ps4-dur-fast) var(--ps4-ease), transform var(--ps4-dur-fast) var(--ps4-ease);
+}
+.ps4-btn:hover { background: var(--ps4-neutral-fill); }
+.ps4-btn:active { transform: translateY(1px); }
+.ps4-btn:disabled, .ps4-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; transform: none; background: var(--ps4-surface); }
+
+.ps4-btn--primary {
+  min-height: 52px; padding: 14px 28px; border-radius: var(--ps4-radius-pill);
+  background: var(--ps4-ink); border-color: var(--ps4-ink); color: #fff; font-size: 17px;
+}
+.ps4-btn--primary:hover { background: var(--ps4-ink-hover); border-color: var(--ps4-ink-hover); }
+.ps4-btn--primary:disabled { background: var(--ps4-ink); }
+.ps4-btn--primary .ps4-icon { transition: transform var(--ps4-dur) var(--ps4-ease); }
+.ps4-btn--primary:hover .ps4-icon { transform: translateX(3px); }
+
+.ps4-btn--doubt { background: var(--ps4-surface); border-color: var(--ps4-doubt); color: var(--ps4-doubt-ink-2); }
+.ps4-btn--doubt:hover { background: var(--ps4-doubt-hover); }
+
+.ps4-btn--ghost { border-color: transparent; background: transparent; }
+.ps4-btn--ghost:hover { background: var(--ps4-neutral-fill); }
+
+/* ---------- Segmented toggle: <div class="ps4-toggle" role="group"> + <button aria-pressed> ---------- */
+.ps4-toggle { display: inline-flex; flex-wrap: wrap; border: var(--ps4-border) solid var(--ps4-control-line); border-radius: var(--ps4-radius-control); overflow: hidden; background: var(--ps4-surface); }
+.ps4-toggle > button {
+  min-height: var(--ps4-target); padding: 8px 16px; border: 0; border-left: var(--ps4-border) solid var(--ps4-control-line);
+  background: transparent; color: var(--ps4-neutral-ink); font-size: var(--ps4-text-small); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.ps4-toggle > button:first-child { border-left: 0; }
+.ps4-toggle > button:hover { background: var(--ps4-neutral-fill); color: var(--ps4-ink); }
+.ps4-toggle > button[aria-pressed="true"], .ps4-toggle > button[aria-checked="true"] {
+  background: var(--ps4-economy-fill); color: var(--ps4-economy-ink); font-weight: var(--ps4-weight-medium);
+  box-shadow: inset 0 -2px 0 var(--ps4-economy);   /* selected cue beyond colour */
+}
+.ps4-toggle > button:disabled { opacity: .45; cursor: not-allowed; }
+.ps4-toggle > button:focus-visible { outline-offset: -3px; }
+
+/* Column toggle chip (table): on/off shown by check icon + fill */
+.ps4-chip--toggle { min-height: 36px; border: var(--ps4-border) solid var(--ps4-control-line); cursor: pointer; background: var(--ps4-surface); color: var(--ps4-neutral-ink); }
+.ps4-chip--toggle[aria-pressed="true"] { background: var(--ps4-economy-fill); border-color: var(--ps4-economy); color: var(--ps4-economy-ink); }
+.ps4-chip--toggle .ps4-chip__check { visibility: hidden; }
+.ps4-chip--toggle[aria-pressed="true"] .ps4-chip__check { visibility: visible; }
+
+/* ---------- Focus ---------- */
+.ps4-root :focus-visible { outline: 2px solid var(--ps4-focus); outline-offset: 2px; }
+.ps4-btn--primary:focus-visible { outline-offset: 3px; }
+
+/* ---------- Chips ---------- */
+.ps4-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+  border-radius: var(--ps4-radius-pill); background: var(--ps4-surface);
+  font-size: var(--ps4-text-small); line-height: 1.3; white-space: nowrap;
+}
+.ps4-chip .ps4-icon { width: 16px; height: 16px; }
+.ps4-chip--climate { color: var(--ps4-climate-ink); }
+.ps4-chip--economy { color: var(--ps4-economy-ink); }
+.ps4-chip--neutral { background: var(--ps4-neutral-fill); color: var(--ps4-neutral-ink); }
+
+/* ---------- Cards ---------- */
+.ps4-card { background: var(--ps4-surface); border: var(--ps4-border) solid var(--ps4-line-strong); border-radius: var(--ps4-radius-card); padding: var(--ps4-space-4) var(--ps4-space-5); }
+.ps4-card--doubt { background: var(--ps4-doubt-fill); border-color: var(--ps4-doubt-line); color: var(--ps4-doubt-ink); }
+.ps4-card--link { cursor: pointer; transition: border-color var(--ps4-dur-fast) var(--ps4-ease), background-color var(--ps4-dur-fast) var(--ps4-ease); }
+.ps4-card--link:hover { border-color: var(--ps4-control-line); background: var(--ps4-surface-alt); }
+
+/* ---------- Badges ---------- */
+.ps4-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: var(--ps4-radius-pill); font-size: var(--ps4-text-micro); font-weight: var(--ps4-weight-medium); line-height: 1.6; }
+.ps4-badge--easy   { background: var(--ps4-easy-fill);   color: var(--ps4-easy-ink); }
+.ps4-badge--medium { background: var(--ps4-medium-fill); color: var(--ps4-medium-ink); }
+.ps4-badge--hard   { background: var(--ps4-hard-fill);   color: var(--ps4-hard-ink); }
+.ps4-badge--hyp    { background: var(--ps4-neutral-fill); color: var(--ps4-neutral-ink); border: 1px dashed var(--ps4-control-line); }
+.ps4-badge--provisional { background: var(--ps4-hard-fill); color: var(--ps4-hard-ink); }
+
+/* ---------- Readout (aria-live="polite") ---------- */
+.ps4-readout {
+  border-left: 3px solid var(--ps4-economy); background: var(--ps4-neutral-fill);
+  padding: var(--ps4-space-3) var(--ps4-space-4); border-radius: 0 var(--ps4-radius-control) var(--ps4-radius-control) 0;
+}
+.ps4-readout--climate { border-left-color: var(--ps4-climate); }
+.ps4-readout--doubt   { border-left-color: var(--ps4-doubt); }
+
+/* ---------- Details ("How we know") ---------- */
+.ps4-details { border-top: var(--ps4-border) solid var(--ps4-line-strong); padding-top: var(--ps4-space-3); font-size: var(--ps4-text-small); }
+.ps4-details > summary { cursor: pointer; color: var(--ps4-economy); font-weight: var(--ps4-weight-medium); min-height: var(--ps4-target); display: flex; align-items: center; gap: 6px; list-style: none; }
+.ps4-details > summary::-webkit-details-marker { display: none; }
+.ps4-details > summary::before { content: "+"; display: inline-block; width: 1em; text-align: center; }
+.ps4-details[open] > summary::before { content: "\2212"; }
+
+/* ---------- Source note ---------- */
+.ps4-source { font-size: var(--ps4-text-micro); color: var(--ps4-neutral-ink); line-height: 1.5; margin-top: var(--ps4-space-3); }
+
+/* ---------- Slider ---------- */
+.ps4-slider { width: 100%; min-height: var(--ps4-target); accent-color: var(--ps4-economy); cursor: pointer; }
+
+/* ---------- Icons (inline SVG from icons.js) ---------- */
+.ps4-icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ps4-icon--sm { width: 16px; height: 16px; }
+
+/* ---------- Data-state placeholders ---------- */
+.ps4-missing { color: var(--ps4-hard-ink); font-size: var(--ps4-text-small); }
+
+/* ---------- Utilities ---------- */
+.ps4-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ps4-fade-in { animation: ps4-fade var(--ps4-dur) var(--ps4-ease) both; }
+@keyframes ps4-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes ps4-wobble { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(calc(-1 * var(--ps4-wobble-deg))); } 75% { transform: rotate(var(--ps4-wobble-deg)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ps4-root *, .ps4-root *::before, .ps4-root *::after {
+    animation-duration: 1ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important; scroll-behavior: auto !important;
+  }
+}
+
+/* =====================================================================
+   v1.1 editorial refinements (8 Dec 2026, team review).
+   Each rule set is tagged R1–R4 and documented in docs/DESIGN_SYSTEM.md §10.
+   To revert one, delete its block; to revert all, delete everything below.
+   Palette, identity and sequence are unchanged.
+   ===================================================================== */
+
+/* R1 · Clearer hierarchy: the landing title is the largest type on the page,
+   section headlines clearly outrank chart/sub-block titles, the eyebrow recedes. */
+.ps4-root { --ps4-text-hero: clamp(30px, 2vw + 22px, 40px); --ps4-text-h2: clamp(25px, 1.2vw + 19px, 30px); }
+.ps4-root .ps4-h2 { letter-spacing: -0.02em; }
+.ps4-root .ps4-hero { letter-spacing: -0.022em; }
+.ps4-root .ps4-eyebrow { font-size: 13px; margin-bottom: var(--ps4-space-2); }
+.ps4-root .ps4-h2 + .ps4-lead { margin-top: var(--ps4-space-3); }
+.ps4-root .ps4-lead { max-width: 58ch; }
+
+/* R2 · One disclosure style for progressive disclosure ("How we know", advanced checks).
+   Quiet rows instead of boxes; stacked <details> share one hairline. Use
+   .ps4-details--advanced for the optional expert content in a section. */
+.ps4-root .ps4-details { border-top: 1px solid var(--ps4-neutral-line); padding-top: 0; font-size: var(--ps4-text-body); }
+.ps4-root .ps4-details + .ps4-details { border-top-style: solid; }
+.ps4-root .ps4-details:last-of-type { border-bottom: 1px solid var(--ps4-neutral-line); }
+.ps4-root .ps4-details > summary {
+  justify-content: flex-start; gap: 10px; padding-block: 10px; color: var(--ps4-ink); font-size: 15px;
+}
+.ps4-root .ps4-details > summary::before {
+  content: ""; width: 8px; height: 8px; flex: none; margin: 0 4px 0 2px;
+  border-right: 1.5px solid var(--ps4-economy); border-bottom: 1.5px solid var(--ps4-economy);
+  transform: rotate(-45deg); transition: transform var(--ps4-dur-fast) var(--ps4-ease);
+}
+.ps4-root .ps4-details[open] > summary::before { content: ""; transform: rotate(45deg); }
+.ps4-root .ps4-details > summary:hover { color: var(--ps4-economy-ink); }
+.ps4-root .ps4-details > :not(summary) { margin-left: 24px; }
+.ps4-root .ps4-details[open] > :last-child { margin-bottom: var(--ps4-space-4); }
+.ps4-root .ps4-details--advanced > summary::after {
+  content: "For the curious"; margin-left: auto; font-size: var(--ps4-text-micro); color: var(--ps4-neutral-ink);
+  padding: 1px 8px; border-radius: var(--ps4-radius-pill); border: 1px dashed var(--ps4-control-line);
+}
+
+/* R3 · Readouts as a ruled annotation, not a grey box: fewer boxes on the page,
+   and the sentence reads like part of the text. */
+.ps4-root .ps4-readout { background: transparent; padding: 2px 0 2px var(--ps4-space-4); border-radius: 0; font-size: 17px; line-height: 1.5; }
+
+/* R4 · Lighter cards: hairline borders in the neutral line colour, so cards group
+   content without framing every element. */
+.ps4-root .ps4-card { border-color: var(--ps4-neutral-line); }
+.ps4-root .ps4-card--link:hover { border-color: var(--ps4-control-line); }
+
+/* Forced colours (Windows high contrast): fills are stripped, so selected states
+   need a system-colour border. Covers every toggle that uses aria-pressed / aria-checked,
+   including component-specific option buttons. */
+@media (forced-colors: active) {
+  .ps4-root [aria-pressed="true"], .ps4-root [aria-checked="true"], .ps4-root [aria-selected="true"] {
+    border: 2px solid Highlight !important; forced-color-adjust: none; background: Highlight; color: HighlightText;
+  }
+  .ps4-root :focus-visible { outline: 2px solid Highlight; }
+}

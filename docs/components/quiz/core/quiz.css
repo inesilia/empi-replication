@@ -1,0 +1,132 @@
+/* =====================================================================
+   PS4 · Component "quiz" styles. All rules scoped under .ps4-quiz.
+   Uses tokens from shared/ps4-tokens.css and primitives from ps4-base.css.
+   ===================================================================== */
+.ps4-quiz .ps4-quiz__head { margin-bottom: var(--ps4-space-6); }
+.ps4-quiz .ps4-quiz__intro {
+  margin-top: var(--ps4-space-2); font-size: var(--ps4-text-lead); color: var(--ps4-ink);
+}
+.ps4-quiz .ps4-quiz__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ps4-space-6); }
+
+/* One question: flat card, coloured left rule = difficulty (badge text repeats it) */
+.ps4-quiz .ps4-quiz__q {
+  background: var(--ps4-surface); border: var(--ps4-border) solid var(--ps4-line-strong);
+  border-left-width: 4px; border-radius: var(--ps4-radius-card);
+  padding: var(--ps4-space-5);
+}
+.ps4-quiz .ps4-quiz__q--easy   { border-left-color: var(--ps4-easy-ink); }
+.ps4-quiz .ps4-quiz__q--medium { border-left-color: var(--ps4-medium-ink); }
+.ps4-quiz .ps4-quiz__q--hard   { border-left-color: var(--ps4-hard-ink); }
+
+.ps4-quiz .ps4-quiz__meta { display: flex; align-items: center; gap: var(--ps4-space-3); }
+.ps4-quiz .ps4-quiz__count { font-size: var(--ps4-text-micro); color: var(--ps4-neutral-ink); }
+/* Question disclosure: shared .ps4-details (base R2) adapted to the question card */
+.ps4-quiz .ps4-quiz__details { border: 0; padding: 0; }
+.ps4-quiz .ps4-quiz__details:last-of-type { border-bottom: 0; }
+.ps4-quiz .ps4-quiz__details > summary.ps4-quiz__summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--ps4-space-3);
+  color: var(--ps4-ink); font-weight: var(--ps4-weight-regular); min-height: var(--ps4-target);
+}
+.ps4-quiz .ps4-quiz__details > summary.ps4-quiz__summary::before { display: none; }
+.ps4-quiz .ps4-quiz__summary-main { display: grid; gap: var(--ps4-space-1); }
+.ps4-quiz .ps4-quiz__title { margin: 0; font-weight: var(--ps4-weight-medium); }
+.ps4-quiz .ps4-quiz__summary:hover .ps4-quiz__title { text-decoration: underline; text-underline-offset: 3px; }
+.ps4-quiz .ps4-quiz__toggle-hint { flex: none; font-size: var(--ps4-text-small); color: var(--ps4-economy); display: inline-flex; align-items: center; gap: 6px; }
+.ps4-quiz .ps4-quiz__toggle-hint::before { content: "+"; font-size: 18px; line-height: 1; }
+.ps4-quiz .ps4-quiz__toggle-hint::after { content: attr(data-closed); }
+.ps4-quiz .ps4-quiz__details[open] .ps4-quiz__toggle-hint::before { content: "\2212"; }
+.ps4-quiz .ps4-quiz__details[open] .ps4-quiz__toggle-hint::after { content: attr(data-open); }
+.ps4-quiz .ps4-quiz__details > .ps4-quiz__body { margin: var(--ps4-space-3) 0 0; }
+.ps4-quiz .ps4-quiz__hint[hidden] { display: none; }
+.ps4-quiz .ps4-quiz__hint-btn { color: var(--ps4-economy); padding-left: 0; margin-top: var(--ps4-space-1); }
+.ps4-quiz .ps4-quiz__hint-btn:hover { background: transparent; text-decoration: underline; }
+.ps4-quiz .ps4-quiz__context {
+  background: var(--ps4-neutral-fill); padding: var(--ps4-space-3) var(--ps4-space-4);
+  border-radius: var(--ps4-radius-control); font-size: var(--ps4-text-body); max-width: 66ch;
+  font-variant-numeric: tabular-nums;
+}
+.ps4-quiz .ps4-quiz__missing { margin-top: var(--ps4-space-3); }
+
+/* Parts */
+.ps4-quiz .ps4-quiz__part {
+  border: 0; margin: var(--ps4-space-5) 0 0; padding: var(--ps4-space-4) 0 0;
+  border-top: var(--ps4-border) solid var(--ps4-line); min-width: 0;
+}
+.ps4-quiz .ps4-quiz__part:disabled { opacity: .55; }
+.ps4-quiz .ps4-quiz__prompt { float: left; width: 100%; padding: 0; font-weight: var(--ps4-weight-medium); max-width: 66ch; line-height: 1.45; }
+.ps4-quiz .ps4-quiz__letter { color: var(--ps4-neutral-ink); margin-right: 2px; }
+
+.ps4-quiz .ps4-quiz__prompt + * { clear: both; }
+.ps4-quiz .ps4-quiz__options { display: grid; gap: var(--ps4-space-2); margin-top: var(--ps4-space-3); }
+.ps4-quiz .ps4-quiz__option {
+  display: flex; align-items: flex-start; gap: var(--ps4-space-3);
+  min-height: var(--ps4-target); padding: 10px var(--ps4-space-3);
+  border: var(--ps4-border) solid var(--ps4-neutral-line); border-radius: var(--ps4-radius-control);
+  cursor: pointer; font-size: var(--ps4-text-body); line-height: 1.4;
+  transition: border-color var(--ps4-dur-fast) var(--ps4-ease), background-color var(--ps4-dur-fast) var(--ps4-ease);
+}
+.ps4-quiz .ps4-quiz__option:hover { border-color: var(--ps4-control-line); background: var(--ps4-surface-alt); }
+.ps4-quiz .ps4-quiz__option input { margin: 3px 0 0; width: 18px; height: 18px; flex: none; accent-color: var(--ps4-economy); }
+.ps4-quiz .ps4-quiz__option:has(input:checked) {
+  border-color: var(--ps4-economy); background: var(--ps4-economy-fill); color: var(--ps4-economy-ink);
+}
+.ps4-quiz .ps4-quiz__option:has(input:focus-visible) { outline: 2px solid var(--ps4-focus); outline-offset: 2px; }
+.ps4-quiz .ps4-quiz__part:disabled .ps4-quiz__option { cursor: not-allowed; }
+
+.ps4-quiz .ps4-quiz__numrow { display: flex; align-items: center; gap: var(--ps4-space-2); margin-top: var(--ps4-space-3); }
+.ps4-quiz .ps4-quiz__num {
+  width: 7.5em; min-height: var(--ps4-target); padding: 8px 12px;
+  border: var(--ps4-border) solid var(--ps4-control-line); border-radius: var(--ps4-radius-control);
+  background: var(--ps4-surface); font-variant-numeric: tabular-nums; font-size: var(--ps4-text-body);
+}
+.ps4-quiz .ps4-quiz__unit { color: var(--ps4-neutral-ink); }
+.ps4-quiz .ps4-quiz__hint { font-size: var(--ps4-text-small); color: var(--ps4-neutral-ink); margin-top: var(--ps4-space-2); }
+
+.ps4-quiz .ps4-quiz__actions { margin-top: var(--ps4-space-3); }
+
+/* Feedback: text ("Correct." / "Not quite.") + icon + colour, never colour alone */
+.ps4-quiz .ps4-quiz__feedback:empty { display: none; }
+.ps4-quiz .ps4-quiz__feedback {
+  display: flex; gap: var(--ps4-space-2); align-items: flex-start;
+  margin-top: var(--ps4-space-3); padding: var(--ps4-space-3) var(--ps4-space-4);
+  border-radius: var(--ps4-radius-control); font-size: var(--ps4-text-small); line-height: 1.5; max-width: 70ch;
+  animation: ps4-fade var(--ps4-dur) var(--ps4-ease) both;
+}
+.ps4-quiz .ps4-quiz__feedback .ps4-icon { margin-top: 2px; }
+.ps4-quiz .ps4-quiz__feedback--ok   { background: var(--ps4-easy-fill); color: var(--ps4-easy-ink); }
+.ps4-quiz .ps4-quiz__feedback--no   { background: var(--ps4-hard-fill); color: var(--ps4-hard-ink); }
+.ps4-quiz .ps4-quiz__feedback--warn { background: transparent; color: var(--ps4-hard-ink); padding-left: 0; }
+.ps4-quiz .ps4-quiz__feedback--ok p, .ps4-quiz .ps4-quiz__feedback--no p { color: var(--ps4-ink); }
+.ps4-quiz .ps4-quiz__feedback--ok b { color: var(--ps4-easy-ink); }
+.ps4-quiz .ps4-quiz__feedback--no b { color: var(--ps4-hard-ink); }
+
+/* Own words + model answer */
+.ps4-quiz .ps4-quiz__words { margin-top: var(--ps4-space-5); padding-top: var(--ps4-space-4); border-top: var(--ps4-border) solid var(--ps4-line); }
+.ps4-quiz .ps4-quiz__words label { display: block; font-size: var(--ps4-text-small); color: var(--ps4-neutral-ink); margin-bottom: var(--ps4-space-2); }
+.ps4-quiz .ps4-quiz__words textarea {
+  width: 100%; min-height: 88px; padding: 10px 12px; resize: vertical;
+  border: var(--ps4-border) solid var(--ps4-control-line); border-radius: var(--ps4-radius-control);
+  background: var(--ps4-surface); font-size: var(--ps4-text-body); line-height: 1.45;
+}
+.ps4-quiz .ps4-quiz__model-wrap { margin-top: var(--ps4-space-3); }
+.ps4-quiz .ps4-quiz__model-btn { color: var(--ps4-economy); padding-left: 0; }
+.ps4-quiz .ps4-quiz__model-btn:hover { background: transparent; text-decoration: underline; }
+.ps4-quiz .ps4-quiz__model {
+  margin-top: var(--ps4-space-2); padding: var(--ps4-space-3) var(--ps4-space-4);
+  border-left: 3px solid var(--ps4-economy); background: var(--ps4-economy-fill); color: var(--ps4-ink);
+  border-radius: 0 var(--ps4-radius-control) var(--ps4-radius-control) 0;
+  display: grid; gap: var(--ps4-space-2); font-size: var(--ps4-text-small); max-width: 70ch;
+  font-variant-numeric: tabular-nums;
+}
+.ps4-quiz .ps4-quiz__model[hidden] { display: none; }
+.ps4-quiz .ps4-quiz__model-title { font-weight: var(--ps4-weight-medium); color: var(--ps4-economy-ink); }
+
+.ps4-quiz .ps4-quiz__foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ps4-space-3);
+  margin-top: var(--ps4-space-5);
+}
+.ps4-quiz .ps4-quiz__score { font-size: var(--ps4-text-small); color: var(--ps4-neutral-ink); }
+
+@media (max-width: 560px) {
+  .ps4-quiz .ps4-quiz__q { padding: var(--ps4-space-4); }
+}

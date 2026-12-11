@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz (standalone preview)</title>
+<link rel="stylesheet" href="../../shared/fg-tokens.css">
+<link rel="stylesheet" href="../../shared/fg-base.css">
+<link rel="stylesheet" href="core/ps4-tokens.css">
+<link rel="stylesheet" href="core/ps4-base.css">
+<link rel="stylesheet" href="core/quiz.css">
+<link rel="stylesheet" href="quiz-skin.css">
+<style>body { margin: 0; background: #F8F7F2; }</style>
+</head>
+<body>
+<p id="rv-back" style="margin:0;padding:14px clamp(1rem,4vw,3rem) 0;font:14px/1.4 system-ui,sans-serif"><a href="../../index.html" style="color:#36433D">Back to the website</a></p>
+<script>if (location.hash === "#embed") document.getElementById("rv-back").remove();</script>
+<!-- The quiz in the Field Notes skin. Questions and answers: content/site-text.js -->
+<div class="fg">
+  <section class="fg-component">
+    <div class="ps4-root fg-quizskin"><div id="ps4-quiz"></div></div>
+  </section>
+</div>
+<script src="../../data/ps4-data.js"></script>
+<script src="../../content/site-text.js"></script>
+
+<script src="core/ps4-core.js"></script>
+<script src="core/icons.js"></script>
+<script src="core/quiz.js"></script>
+<script src="../../shared/fg-illustrations.js"></script>
+<script>
+/* Each question gets a drawing from earlier in the story: the coins (reading
+   the economy's result), the storm cloud from the crisis years (which way does
+   the bias go?), the lottery ticket (comparing research designs). */
+PS4.mount('quiz', document.getElementById('ps4-quiz'), { basePath: '../../' }).then(function () {
+  var art = ['coins', 'cloud', 'lot'];
+  document.querySelectorAll('#ps4-quiz .ps4-quiz__q').forEach(function (li, i) {
+    var d = document.createElement('div'); d.className = 'fg-qz__art'; d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = FG_ILL.svg(art[i] || 'pencil', { label: false }) + '<div class="fg-qz__steps">' + [0, 1, 2].map(function (k) { return '<i class="' + (k <= i ? 'on' : '') + '"></i>'; }).join('') + '</div>';
+    li.insertBefore(d, li.firstChild);
+  });
+});
+/* Review page only: tell a parent frame how tall the quiz is. Harmless standalone. */
+if (window.parent !== window && 'ResizeObserver' in window) {
+  new ResizeObserver(function () { window.parent.postMessage({ fgQuizHeight: Math.ceil(document.querySelector('.fg').getBoundingClientRect().height) }, '*'); }).observe(document.body);
+}
+</script>
+</body>
+</html>
