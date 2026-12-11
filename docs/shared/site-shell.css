@@ -1,0 +1,92 @@
+/* =====================================================================
+   Page shell (10 Dec 2026): click-through pages.
+   Only for this standalone preview: the group's final site provides its
+   own page frame. Every selector starts with .cc so nothing leaks.
+   ===================================================================== */
+.cc-body { margin: 0; background: var(--fg-paper, #F8F7F2); }
+.cc { min-height: 100vh; display: flex; flex-direction: column; }
+
+.cc-strip { font: 400 0.8125rem/1.45 var(--fg-sans); color: var(--fg-ink-900); background: var(--fg-clay-50); border-bottom: 1px solid var(--fg-clay-100); padding: 0.4rem clamp(1rem, 4vw, 3rem); }
+.cc-strip p { margin: 0 auto; max-width: 74rem; }
+.cc-strip b { font-weight: 600; }
+
+/* ---- the top bar: chapters as tabs; the current one is underlined in sun ---- */
+.cc-bar { position: sticky; top: 0; z-index: 20; background: var(--fg-paper); border-bottom: 1px solid var(--fg-ink-900); }
+.cc-bar[hidden] { display: none; }
+.cc-bar__in { max-width: 74rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); display: flex; align-items: stretch; gap: 1.5rem; }
+.cc-bar a { color: var(--fg-ink-700); text-decoration: none; display: flex; align-items: center; min-height: 48px; }
+.cc-bar a:hover { color: var(--fg-ink-900); }
+.cc-bar a:focus-visible { outline: 2px solid var(--fg-focus); outline-offset: -2px; border-radius: 3px; }
+.cc-bar__home { font: italic 400 1.1rem/1 var(--fg-serif); color: var(--fg-ink-900) !important; white-space: nowrap; flex: none; }
+.cc-bar__nav { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.cc-bar__nav::-webkit-scrollbar { display: none; }
+.cc-bar__nav ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 0 1.15rem; height: 100%; }
+.cc-bar__nav li { flex: none; display: flex; }
+.cc-bar__nav a, .cc-bar__src { font: 500 0.875rem/1.2 var(--fg-sans); white-space: nowrap; border-bottom: 3px solid transparent; padding-top: 3px; }
+.cc-bar__nav a:hover { border-bottom-color: var(--fg-ink-200); }
+.cc-bar a[aria-current="page"] { color: var(--fg-ink-900); border-bottom-color: var(--fg-sun-500); }
+.cc-bar__src { flex: none; color: var(--fg-ink-600) !important; }
+@media (max-width: 640px) { .cc-bar__in { gap: .9rem; } .cc-bar__home { font-size: 1rem; } }
+
+/* ---- pages ---- */
+#cc-main { flex: 1; }
+.cc-page[hidden] { display: none; }
+.cc .fg-component { padding-top: 2.5rem; padding-bottom: 3rem; }
+.cc .fg-component > * { max-width: 74rem; }
+.cc-page.is-in > .fg-component { animation: cc-in .38s var(--fg-ease, ease) both; }
+@keyframes cc-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cc-page.is-in > .fg-component { animation: none; } }
+@media (max-width: 640px) { .cc .fg-component { padding-top: 1.6rem; padding-bottom: 2rem; } }
+.cc-page h1:focus, .cc-page h2:focus { outline: none; }
+.cc .cc-lead { max-width: 44rem; }
+
+/* the start page fills the first screen */
+#start > .fg-component { min-height: calc(100vh - 2.2rem); display: flex; flex-direction: column; justify-content: center; }
+
+/* page ends */
+.cc-pnav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-top: var(--fg-s7, 3rem); padding-top: var(--fg-s4, 1.5rem); border-top: 1px solid var(--fg-ink-200); }
+.cc-pnav a { text-decoration: none; }
+.cc-pnav .fg-btn--quiet { text-decoration: underline; }
+
+/* "Did emissions fall?": the scenario strip introduces the chart */
+.cc .cc-intro { margin-bottom: var(--fg-s5, 2rem); padding-bottom: var(--fg-s4, 1.5rem); border-bottom: 1px solid var(--fg-ink-200); }
+
+/* "Can we trust it?": table, then our extension */
+.cc .cc-ext { margin-top: var(--fg-s6, 2.5rem); padding-top: var(--fg-s5, 2rem); border-top: 1px solid var(--fg-ink-200); }
+
+/* Our verdict: components/verdict/verdict.css */
+
+/* Quiz host: the quiz in the Field Notes skin */
+.cc .fg-quizskin.ps4-root { padding: 0; }
+.cc #ps4-quiz .ps4-quiz__intro { display: none; }
+
+/* Sources */
+.cc-bib { margin: 0 0 var(--fg-s5); padding-left: 2rem; max-width: 48rem; }
+.cc-bib li { margin: 0 0 var(--fg-s3); padding-left: .3rem; }
+.cc-bib li::marker { font-weight: 600; content: "[" counter(list-item) "]  "; }
+.cc-bib a, .cc-about a { color: var(--fg-ink-900); text-underline-offset: 3px; text-decoration-color: var(--fg-sky-200); overflow-wrap: anywhere; }
+.cc-notes dl { margin: var(--fg-s3) 0 0; }
+.cc-notes dt { font-weight: 600; font-size: var(--fg-fs-ui); margin-top: var(--fg-s3); }
+.cc-notes dd { margin: .2rem 0 0; font-size: var(--fg-fs-ui); color: var(--fg-text-2); max-width: 46rem; }
+.cc-about { margin-top: var(--fg-s6); padding-top: var(--fg-s4); border-top: 1px solid var(--fg-ink-200); max-width: 46rem; }
+.cc-about h3 { font: 600 0.9375rem/1.3 var(--fg-sans); margin: 0 0 var(--fg-s2); }
+.cc-about p { font-size: 0.9375rem; }
+.cc-draft { color: var(--fg-clay-700); font-size: 0.875rem; }
+
+/* Print / "Save as PDF": every page, one after another */
+@media print {
+  .cc-bar, .cc-strip, .cc-pnav { display: none !important; }
+  .cc-page[hidden] { display: block !important; }
+  .cc-page + .cc-page { break-before: page; }
+  .cc figure, .cc svg, .cc table, .cc tr { break-inside: avoid; }
+  #start > .fg-component { min-height: 0; }
+}
+
+.cc-pnav .fg-bigbtn { padding: .7rem 1.3rem .75rem 1.1rem; }
+.cc-pnav .fg-bigbtn b { font-size: 1.3rem; }
+#emissions .fg-component > .fg-title { margin: 0 0 var(--fg-s4); }
+#emissions .fg-rc__head { justify-content: flex-start; }
+
+/* "Can we trust it?": two parts with matching headings, the table and the second method */
+#trust .fg-tb__title, #trust .fg-ex__ctitle2 { font: 400 1.6rem/1.2 var(--fg-serif); margin: var(--fg-s5) 0 var(--fg-s2); }
+#trust .fg-ex__ctitle2 { margin-top: 0; }

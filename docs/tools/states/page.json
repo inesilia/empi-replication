@@ -1,0 +1,20 @@
+{
+ "file": "index.html",
+ "states": [
+  "",
+  "ccShow('answer')",
+  "ccShow('map'); fgMp.select('NOR')",
+  "ccShow('emissions')",
+  "ccShow('emissions'); fgRc.set({outcome:'emissions',spec:'main',h:6}); fgRc.show(); document.querySelectorAll('details').forEach(d=>d.open=true)",
+  "ccShow('emissions'); fgRc.set({outcome:'emissions',spec:'flexible',h:6}); fgRc.show(); document.querySelectorAll('details').forEach(d=>d.open=true)",
+  "ccShow('emissions'); fgRc.set({outcome:'gdp',spec:'main',h:6}); fgRc.show(); document.querySelectorAll('details').forEach(d=>d.open=true)",
+  "ccShow('emissions'); fgRc.set({outcome:'gdp',spec:'flexible',h:6}); fgRc.show(); document.querySelectorAll('details').forEach(d=>d.open=true)",
+  "ccShow('emissions'); fgRc.set({outcome:'jobs',spec:'main',h:6}); fgRc.show(); document.querySelectorAll('details').forEach(d=>d.open=true)",
+  "ccShow('emissions'); fgRc.set({outcome:'jobs',spec:'flexible',h:6}); fgRc.show(); document.querySelectorAll('details').forEach(d=>d.open=true)",
+  "ccShow('trust'); fgTb.set({ci:true}); document.querySelectorAll('details').forEach(d=>d.open=true)",
+  "ccShow('test')",
+  "ccShow('verdict'); document.querySelectorAll('details').forEach(d=>d.open=true)",
+  "ccShow('quiz'); document.querySelectorAll('details').forEach(d=>d.open=true); document.querySelectorAll('.ps4-quiz__q button[aria-expanded=\"false\"]').forEach(b=>b.click())",
+  "ccShow('sources'); document.querySelectorAll('details').forEach(d=>d.open=true)"
+ ]
+}

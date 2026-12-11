@@ -1,830 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Do Carbon Taxes Hurt the Economy? | [Team name]</title>
-<meta name="claude:search" content="A student project website presenting a research paper on carbon taxes in Europe and their effect on GDP, jobs and emissions. Visitors read a pop-up summary, explore a tile map of European countries with a year slider, a timeline, a results chart and table, a critique section and exam-style questions. Light page with green and blue accents and placeholder text boxes. An interactive research explainer or paper replication site."><meta name="description" content="An interactive look at Metcalf & Stock (2023), The Macroeconomic Impact of Europe's Carbon Taxes.">
-<style>
-  :root {
-    color-scheme: light;
-    --bg: #fafaf7;
-    --surface: #ffffff;
-    --ink: #191919;
-    --ink-2: #555555;
-    --line: #e4e4e0;
-    --grey-tile: #ebebe7;
-
-    /* brand accents (decorative, not data) */
-    --green: #1f9d6b;
-    --green-dark: #136b48;
-    --sun: #ffcf4a;
-    --coral: #ff7a59;
-    --sky: #4aa8ff;
-    --violet: #7a5cff;
-
-    /* data colours: sequential blue ramp + categorical slots */
-    --seq-150: #b6d5f8;
-    --seq-300: #6aabf1;
-    --seq-450: #257de0;
-    --seq-550: #1b64be;
-    --seq-700: #0e3d7e;
-    --cat-1: #257de0;
-    --cat-2: #f47230;
-
-    --radius: 16px;
-    --shadow: 0 6px 24px rgba(0,0,0,.07);
-    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.55; }
-  a { color: var(--green-dark); }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-  section { padding: 72px 0; scroll-margin-top: 56px; }
-  h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
-  h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
-  .kicker { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green-dark); margin-bottom: 8px; }
-  .lead { font-size: 1.1rem; color: var(--ink-2); max-width: 680px; }
-
-  /* Placeholder styling: easy to spot, easy to search for ("PLACEHOLDER") */
-  .ph { background: repeating-linear-gradient(-45deg, #fff8dc, #fff8dc 10px, #fff3c4 10px, #fff3c4 20px);
-        border: 1.5px dashed #d9b84a; border-radius: 10px; padding: 10px 14px; color: #6b5a1a; font-size: .95rem; }
-  .ph::before { content: "PLACEHOLDER · "; font-weight: 700; font-size: .75rem; letter-spacing: .05em; }
-
-  /* ---------- Nav ---------- */
-  nav { position: sticky; top: 0; z-index: 20; background: rgba(250,250,247,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; align-items: center; gap: 18px; height: 56px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-  nav .brand { font-weight: 800; margin-right: auto; text-decoration: none; color: var(--ink); }
-  nav a.link { text-decoration: none; color: var(--ink-2); font-size: .92rem; }
-  nav a.link:hover { color: var(--ink); }
-
-  /* ---------- Hero ---------- */
-  .hero { padding: 96px 0 80px; text-align: center; background:
-      radial-gradient(900px 400px at 15% 0%, rgba(74,168,255,.18), transparent 60%),
-      radial-gradient(700px 380px at 90% 10%, rgba(255,207,74,.25), transparent 60%),
-      radial-gradient(700px 380px at 50% 100%, rgba(31,157,107,.16), transparent 60%); }
-  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); letter-spacing: -.02em; max-width: 820px; margin: 0 auto .4em; }
-  .hero p { font-size: 1.2rem; color: var(--ink-2); max-width: 620px; margin: 0 auto 32px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 14px 24px; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; transition: transform .15s, box-shadow .15s; }
-  .btn:hover { transform: translateY(-2px); }
-  .btn:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
-  .btn-primary { background: var(--green); color: #fff; box-shadow: 0 8px 20px rgba(31,157,107,.35); }
-  .btn-ghost { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
-  .hero .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .paper-ref { margin-top: 36px; font-size: .9rem; color: var(--ink-2); }
-
-  /* ---------- Summary box ---------- */
-  .summary-box { border-radius: 24px; padding: 32px; color: #fff; box-shadow: var(--shadow);
-      background: linear-gradient(135deg, #136b48 0%, #1f9d6b 45%, #4aa8ff 100%); }
-  .summary-box h2 { color: #fff; }
-  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
-  .summary-card { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); border-radius: 14px; padding: 18px; }
-  .summary-card h3 { font-size: 1rem; margin-bottom: 8px; }
-  .summary-box .ph { color: #fff; background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.55); }
-
-  /* ---------- Cards / controls ---------- */
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
-  .controls { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; margin: 20px 0 16px; }
-  .control-label { font-size: .8rem; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: .05em; margin-right: 8px; }
-  .seg { display: inline-flex; background: #f0f0ec; border-radius: 999px; padding: 4px; flex-wrap: wrap; }
-  .seg button { border: 0; background: transparent; font: inherit; font-size: .9rem; padding: 7px 14px; border-radius: 999px; cursor: pointer; color: var(--ink-2); }
-  .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
-  .slider-row { display: flex; align-items: center; gap: 12px; flex: 1 1 320px; }
-  .slider-row input[type=range] { flex: 1; accent-color: var(--green); }
-  .year-badge { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 64px; }
-  .play { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--green); color: #fff; cursor: pointer; font-size: 1rem; }
-  .text-btn { background: none; border: 0; font: inherit; color: var(--green-dark); text-decoration: underline; cursor: pointer; padding: 0; font-size: .9rem; }
-
-  /* ---------- Map ---------- */
-  .map-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-  @media (max-width: 760px) { .map-layout { grid-template-columns: 1fr; } }
-  #tileMap { width: 100%; height: auto; display: block; }
-  #tileMap .tile rect { transition: fill .35s; stroke: #fff; stroke-width: 2; cursor: pointer; }
-  #tileMap .tile:hover rect, #tileMap .tile.selected rect { stroke: var(--ink); stroke-width: 2.5; }
-  #tileMap text { font-size: 12px; font-weight: 700; pointer-events: none; text-anchor: middle; dominant-baseline: central; }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .85rem; color: var(--ink-2); margin-top: 12px; }
-  .legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
-  .info-panel h3 { margin-bottom: 4px; }
-  .info-panel dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 12px 0 0; font-size: .95rem; }
-  .info-panel dt { color: var(--ink-2); }
-  .info-panel dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .muted { color: var(--ink-2); font-size: .9rem; }
-  table.data { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
-  table.data th, table.data td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; }
-  table.data th:first-child, table.data td:first-child { text-align: left; }
-  table.data thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
-  .table-scroll { overflow-x: auto; }
-
-  /* ---------- Tooltip ---------- */
-  .tooltip { position: fixed; pointer-events: none; z-index: 50; background: #191919; color: #fff; padding: 8px 12px; border-radius: 8px; font-size: .85rem; line-height: 1.4; opacity: 0; transition: opacity .1s; max-width: 240px; }
-
-  /* ---------- Timeline ---------- */
-  .timeline { position: relative; margin: 32px 0 0; padding-left: 28px; }
-  .timeline::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 3px; background: linear-gradient(var(--sky), var(--green), var(--sun)); border-radius: 3px; }
-  .tl-item { position: relative; padding: 0 0 22px 16px; }
-  .tl-item::before { content: ""; position: absolute; left: -26px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--green); }
-  .tl-item.ets::before { border-color: var(--violet); }
-  .tl-year { font-weight: 800; font-size: 1.1rem; }
-  .tl-tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
-  .tl-tag.tax { background: #dff4ea; color: var(--green-dark); }
-  .tl-tag.ets { background: #ebe6ff; color: #4b33b5; }
-  .tl-body { color: var(--ink-2); }
-
-  /* ---------- Results chart ---------- */
-  #irf { width: 100%; height: auto; display: block; }
-  #irf .axis text { font-size: 12px; fill: var(--ink-2); }
-  #irf .grid line { stroke: #ececec; }
-  .chart-ph { min-height: 300px; display: flex; align-items: center; justify-content: center; text-align: center; }
-  .results-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; }
-  @media (max-width: 860px) { .results-layout { grid-template-columns: 1fr; } }
-
-  /* ---------- Critique tabs ---------- */
-  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
-  .tab { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 10px 18px; font: inherit; font-weight: 700; cursor: pointer; color: var(--ink-2); }
-  .tab[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .tab-panel[hidden] { display: none; }
-  .crit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-  .crit-grid .card h3 { font-size: 1.05rem; }
-  .pill { display: inline-block; font-size: .75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #f0f0ec; color: var(--ink-2); margin-bottom: 10px; }
-
-  /* ---------- Exam ---------- */
-  .q { margin-bottom: 18px; }
-  .q-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
-  .lvl { font-size: .75rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; color: #fff; }
-  .lvl.l1 { background: var(--green); } .lvl.l2 { background: #e09a00; } .lvl.l3 { background: #d9483b; }
-  .answer { margin-top: 14px; }
-  .answer[hidden] { display: none; }
-
-  footer { background: #191919; color: #cfcfcf; padding: 40px 0; font-size: .9rem; }
-  footer a { color: #fff; }
-
-  /* ---------- Modal (summary pop-up) ---------- */
-  .modal-backdrop { position: fixed; inset: 0; background: rgba(15,20,25,.55); backdrop-filter: blur(3px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; }
-  .modal-backdrop.open { display: flex; animation: fade .2s ease; }
-  .modal { background: #fff; border-radius: 24px; max-width: 620px; width: 100%; max-height: 90vh; overflow: auto; box-shadow: 0 30px 80px rgba(0,0,0,.3); animation: pop .25s ease; }
-  .modal-top { padding: 28px 28px 22px; color: #fff; border-radius: 24px 24px 0 0; position: relative; }
-  .modal-top.s1 { background: linear-gradient(135deg, #ff7a59, #ffb347 60%, #ffcf4a); }
-  .modal-top.s2 { background: linear-gradient(135deg, #7a5cff, #4aa8ff); }
-  .modal-top.s3 { background: linear-gradient(135deg, #136b48, #1f9d6b 60%, #4aa8ff); }
-  .modal-top h2 { color: #fff; margin: 6px 0 0; font-size: 1.6rem; }
-  .modal-top .step-label { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
-  .modal-close { position: absolute; top: 14px; right: 14px; background: rgba(255,255,255,.25); border: 0; color: #fff; width: 36px; height: 36px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; z-index: 2; }
-  .modal-top .step-label, .modal-top h2 { padding-right: 44px; }
-  .modal-body { padding: 24px 28px; }
-  .modal-step[hidden] { display: none; }
-  .term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  @media (max-width: 520px) { .term-grid { grid-template-columns: 1fr; } }
-  .term { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
-  .term b { display: block; margin-bottom: 4px; }
-  .term .ph { font-size: .85rem; padding: 6px 10px; }
-  .modal-foot { display: flex; align-items: center; justify-content: space-between; padding: 0 28px 24px; gap: 12px; }
-  .dots { display: flex; gap: 6px; }
-  .dots i { width: 8px; height: 8px; border-radius: 50%; background: #ddd; display: block; }
-  .dots i.on { background: var(--ink); width: 22px; border-radius: 4px; }
-  .findings { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
-  .findings li { display: flex; gap: 12px; align-items: flex-start; }
-  .findings .emoji { font-size: 1.5rem; line-height: 1; }
-  @keyframes fade { from { opacity: 0; } }
-  @keyframes pop { from { transform: translateY(16px) scale(.97); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
-</style>
+<title>Weighing the Carbon Tax: protect the planet or protect your wallet?</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="shared/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="shared/fg-tokens.css">
+<link rel="stylesheet" href="shared/fg-base.css">
+<link rel="stylesheet" href="components/landing/landing.css">
+<link rel="stylesheet" href="components/scenario/scenario.css">
+<link rel="stylesheet" href="components/map/map.css">
+<link rel="stylesheet" href="components/results-chart/results-chart.css">
+<link rel="stylesheet" href="components/table/table.css">
+<link rel="stylesheet" href="components/extension/extension.css">
+<link rel="stylesheet" href="components/lottery/lottery.css">
+<link rel="stylesheet" href="components/verdict/verdict.css">
+<link rel="stylesheet" href="components/quiz/core/ps4-tokens.css">
+<link rel="stylesheet" href="components/quiz/core/ps4-base.css">
+<link rel="stylesheet" href="components/quiz/core/quiz.css">
+<link rel="stylesheet" href="components/quiz/quiz-skin.css">
+<link rel="stylesheet" href="shared/site-shell.css">
 </head>
-<body>
+<body class="cc-body">
+<div class="fg cc">
 
-<!-- ================= NAV ================= -->
-<nav aria-label="Sections">
-  <div class="wrap">
-    <a class="brand" href="#top">🌍 [Team name]</a>
-    <a class="link" href="#summary">Summary</a>
-    <a class="link" href="#map">Map</a>
-    <a class="link" href="#timeline">Timeline</a>
-    <a class="link" href="#results">Results</a>
-    <a class="link" href="#critique">Critique</a>
-    <a class="link" href="#exam">Exam questions</a>
-  </div>
-</nav>
+  <!-- Review strip: this page is a review version, not the public site. -->
+  <div class="cc-strip" role="note"><p><b>Review copy, last updated 10 December 2026.</b> Not final and not for publication.</p></div>
 
-<!-- ================= 1. LANDING / HERO ================= -->
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="kicker">Carbon taxes in Europe · 1985–2018</div>
-    <h1>Do carbon taxes hurt the economy?</h1>
-    <p>Europe has taxed carbon for over 30 years. We look at what happened to jobs, growth and pollution.</p>
-    <div class="btns">
-      <button class="btn btn-primary" id="openSummary">✨ What did they find?</button>
-      <a class="btn btn-ghost" href="#map">Explore the map ↓</a>
+  <!-- The top bar appears only after "Can we have both?" (team decision 3). -->
+  <header class="cc-bar" hidden>
+    <div class="cc-bar__in">
+      <a class="cc-bar__home" href="#start" data-page="start">Planet or wallet?</a>
+      <nav class="cc-bar__nav" aria-label="Chapters">
+        <ol>
+          <li><a href="#answer" data-page="answer">The short answer</a></li>
+          <li><a href="#map" data-page="map">Who taxes carbon?</a></li>
+          <li><a href="#emissions" data-page="emissions">Did emissions fall?</a></li>
+          <li><a href="#trust" data-page="trust">Can we trust it?</a></li>
+          <li><a href="#test" data-page="test">The perfect test</a></li>
+          <li><a href="#verdict" data-page="verdict">Our verdict</a></li>
+          <li><a href="#quiz" data-page="quiz">Test yourself</a></li>
+        </ol>
+      </nav>
+      <a class="cc-bar__src" href="#sources" data-page="sources">Sources</a>
     </div>
-    <div class="paper-ref">
-      Based on Metcalf &amp; Stock (2023), “The Macroeconomic Impact of Europe’s Carbon Taxes”,
-      <em>American Economic Journal: Macroeconomics</em> 15(3).
-    </div>
-  </div>
-</header>
+  </header>
 
-<!-- ================= 2. PAPER SUMMARY BOX ================= -->
-<section id="summary">
-  <div class="wrap">
-    <div class="summary-box">
-      <div class="kicker" style="color:#dff4ea">The paper in one minute</div>
-      <h2>Paper summary</h2>
-      <div class="summary-grid">
-        <div class="summary-card">
-          <h3>❓ The question</h3>
-          <div class="ph">1–2 sentences: what the authors want to know, in everyday words.</div>
-        </div>
-        <div class="summary-card">
-          <h3>🔍 How they studied it</h3>
-          <div class="ph">1–2 sentences: 31 European countries, ~30 years of data, no jargon.</div>
-        </div>
-        <div class="summary-card">
-          <h3>💡 What they found</h3>
-          <div class="ph">GDP and jobs: main takeaway. Emissions: main takeaway.</div>
-        </div>
-        <div class="summary-card">
-          <h3>🌱 Why it matters</h3>
-          <div class="ph">1–2 sentences: what this means for climate policy debates.</div>
-        </div>
+  <main id="cc-main">
+    <section class="cc-page" id="start" aria-label="Start"><div class="fg-component"><div id="ld-host"></div></div></section>
+
+    <section class="cc-page" id="answer" hidden><div class="fg-component"><div id="an-host"></div></div></section>
+
+    <section class="cc-page" id="map" hidden><div class="fg-component"><div id="mp-host"></div></div></section>
+
+    <section class="cc-page" id="emissions" hidden><div class="fg-component">
+      <div id="sn-host" class="cc-intro"></div>
+      <div id="rc-host"></div>
+    </div></section>
+
+    <section class="cc-page" id="trust" aria-labelledby="trust-h" hidden><div class="fg-component">
+      <h2 class="fg-title" id="trust-h">Can we trust it?</h2>
+      <p class="fg-lead cc-lead" data-prose="trust.lead"></p>
+      <div id="tb-host"></div>
+      <div id="ex-host" class="cc-ext"></div>
+      <div id="trust-refs"></div>
+    </div></section>
+
+    <section class="cc-page" id="test" hidden><div class="fg-component"><div id="lt-host"></div></div></section>
+
+    <!-- Our verdict: the illustrated two-page spread, components/verdict/.
+         It returns to the opening scale; values come from the data layer. -->
+    <section class="cc-page cc-verdict" id="verdict" hidden><div class="fg-component"><div id="vd-host"></div></div></section>
+
+    <section class="cc-page" id="quiz" hidden><div class="fg-component"><div class="ps4-root fg-quizskin"><div id="ps4-quiz"></div></div><div id="quiz-refs"></div></div></section>
+
+    <!-- One bibliography for the whole site (team decision 14). Every page links here with [n]. -->
+    <section class="cc-page cc-sources" id="sources" aria-labelledby="sources-h" hidden><div class="fg-component">
+      <h2 class="fg-title" id="sources-h">Sources</h2>
+      <ol class="cc-bib">
+        <li id="ref-1">Metcalf, G. E., and J. H. Stock (2023). The Macroeconomic Impact of Europe’s Carbon Taxes. <i>American Economic Journal: Macroeconomics</i> 15(3): 265–286. <a href="https://doi.org/10.1257/mac.20210052">doi.org/10.1257/mac.20210052</a></li>
+        <li id="ref-2">Metcalf, G. E., and J. H. Stock (2022). Data and Code for: The Macroeconomic Impact of Europe’s Carbon Taxes. openICPSR 164521-V1. <a href="https://doi.org/10.3886/E164521V1">doi.org/10.3886/E164521V1</a></li>
+        <li id="ref-3">Our report (2026): replication and extension of Metcalf and Stock (2023). Empirical Methods, University of Zurich, autumn 2026. Unpublished; code and data: <a href="https://github.com/inesilia/empi-replication">github.com/inesilia/empi-replication</a></li>
+        <li id="ref-4">Jordà, Ò. (2005). Estimation and Inference of Impulse Responses by Local Projections. <i>American Economic Review</i> 95(1): 161–182. <a href="https://doi.org/10.1257/0002828053828518">doi.org/10.1257/0002828053828518</a></li>
+        <li id="ref-5">Callaway, B., and P. H. C. Sant’Anna (2021). Difference-in-Differences with Multiple Time Periods. <i>Journal of Econometrics</i> 225(2): 200–230. <a href="https://doi.org/10.1016/j.jeconom.2020.12.001">doi.org/10.1016/j.jeconom.2020.12.001</a></li>
+        <li id="ref-6">Natural Earth, country outlines (public domain), via the world-atlas package (ISC licence).</li>
+      </ol>
+      <details class="fg-more cc-notes">
+        <summary>Notes on each chart and table</summary>
+        <div class="fg-more__body"><dl id="cc-notes"></dl></div>
+      </details>
+      <div class="cc-about">
+        <h3>About this site</h3>
+        <p>Weighing the Carbon Tax. An Empirical Methods project, University of Zurich, autumn 2026.</p>
+        <p data-prose="about.replication"></p>
+        <p>This website presents our replication and extension of Metcalf and Stock (2023). We used AI tools to support website development, visual design, interactive graphics, testing, and the drafting and editing of website content. The empirical analysis and arguments are grounded in our submitted replication report and replication materials. <span class="cc-draft">(Provisional wording, to be finalised after the group’s review.)</span></p>
+        <p>Type: Spectral and Hanken Grotesk (SIL Open Font License). Quiz icons: Tabler Icons (MIT). Illustrations drawn for this project. The island in “The perfect test” is invented.</p>
       </div>
-      <div style="margin-top:20px">
-        <button class="btn btn-ghost" id="openSummary2">Key terms explained →</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 3. MAP (interactive chart #1) ================= -->
-<section id="map" style="padding-top:24px">
-  <div class="wrap">
-    <div class="kicker">The data</div>
-    <h2>Who taxes carbon, and how much?</h2>
-    <p class="lead"><span class="ph">One sentence introducing the map: which countries are in the sample and what the colours mean.</span></p>
-
-    <div class="controls">
-      <div>
-        <span class="control-label">Colour by</span>
-        <div class="seg" role="group" aria-label="Colour the map by">
-          <button aria-pressed="true" data-metric="rate">Tax rate (2018)</button>
-          <button aria-pressed="false" data-metric="coverage">Emissions covered</button>
-          <button aria-pressed="false" data-metric="recycling">Revenue recycling</button>
-        </div>
-      </div>
-      <div class="slider-row">
-        <button class="play" id="playBtn" aria-label="Play timeline">▶</button>
-        <label for="yearSlider" class="control-label" style="margin:0">Year</label>
-        <input type="range" id="yearSlider" min="1990" max="2018" value="2018" step="1">
-        <span class="year-badge" id="yearLabel">2018</span>
-      </div>
-    </div>
-
-    <div class="map-layout">
-      <div class="card">
-        <svg id="tileMap" role="img" aria-label="Tile map of the 31 European countries in the sample, coloured by carbon tax"></svg>
-        <div class="legend" id="mapLegend"></div>
-        <p class="muted" style="margin:10px 0 0">Each square is one country. Grey = no carbon tax in that year. Colours show the 2018 values from Table 1 of the paper.
-          <button class="text-btn" id="toggleMapTable">Show as table</button></p>
-        <div class="table-scroll" id="mapTableWrap" hidden></div>
-      </div>
-      <div class="card info-panel" id="infoPanel" aria-live="polite">
-        <h3>Tap a country</h3>
-        <p class="muted">Select a square to see that country’s carbon tax details.</p>
-        <div class="ph" style="margin-top:12px">Optional: 2–3 sentences on what stands out (e.g. Sweden’s very high rate, Poland’s tiny one).</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 4. TIMELINE ================= -->
-<section id="timeline" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap">
-    <div class="kicker">History</div>
-    <h2>30 years of carbon pricing in Europe</h2>
-    <p class="lead"><span class="ph">One sentence: the Nordic countries started early, others followed, and the EU emissions trading system started in 2005.</span></p>
-    <div class="timeline" id="timelineList"></div>
-  </div>
-</section>
-
-<!-- ================= 5. RESULTS: CHART + TABLE ================= -->
-<section id="results">
-  <div class="wrap">
-    <div class="kicker">The results</div>
-    <h2>What happens after a $40 carbon tax?</h2>
-    <p class="lead"><span class="ph">Plain-language explanation of the chart: “Imagine a country introduces a $40 per ton tax covering 30% of its emissions. The line shows how growth changes in the following 6 years.”</span></p>
-
-    <div class="controls">
-      <div>
-        <span class="control-label">Outcome</span>
-        <div class="seg" role="group" aria-label="Outcome">
-          <button aria-pressed="true" data-outcome="gdp">GDP growth</button>
-          <button aria-pressed="false" data-outcome="emp">Employment growth</button>
-          <button aria-pressed="false" data-outcome="ems">Emissions</button>
-        </div>
-      </div>
-      <div>
-        <span class="control-label">Model</span>
-        <div class="seg" role="group" aria-label="Model">
-          <button aria-pressed="false" data-model="unrestricted">Unrestricted</button>
-          <button aria-pressed="true" data-model="restricted">Restricted</button>
-        </div>
-      </div>
-      <div>
-        <span class="control-label">Countries</span>
-        <div class="seg" role="group" aria-label="Sample">
-          <button aria-pressed="true" data-sample="full">All 31</button>
-          <button aria-pressed="false" data-sample="recycling">Revenue recyclers</button>
-          <button aria-pressed="false" data-sample="large">Large tax</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="results-layout">
-      <div class="card">
-        <h3 id="irfTitle" style="font-size:1.05rem">Effect on GDP growth</h3>
-        <div id="irfWrap"></div>
-        <div class="legend" id="irfLegend">
-          <span><i style="background:var(--seq-450);height:3px;border-radius:2px"></i>Estimated effect</span>
-          <span><i style="background:rgba(37,125,224,.35)"></i>67% confidence band</span>
-          <span><i style="background:rgba(37,125,224,.15)"></i>95% confidence band</span>
-        </div>
-      </div>
-      <div class="card">
-        <h3 style="font-size:1.05rem">Regression results</h3>
-        <p class="muted" id="tableCaption">Effect in percentage points, by years after the tax.</p>
-        <div class="table-scroll" id="resultsTable"></div>
-        <p class="muted" style="margin-top:12px">Standard errors in parentheses.</p>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:24px">
-      <h3 style="font-size:1.05rem">💬 How to read this</h3>
-      <div class="ph">2–3 sentences interpreting the result for a general audience. What does “not different from zero” mean?</div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 6. CRITIQUE ================= -->
-<section id="critique" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap">
-    <div class="kicker">Can we trust it?</div>
-    <h2>A critical look at the method</h2>
-    <p class="lead"><span class="ph">One sentence: no study is perfect. Here is what could go wrong and how we tested it.</span></p>
-
-    <div class="tabs" role="tablist" aria-label="Critique sections">
-      <button class="tab" role="tab" aria-selected="true" aria-controls="tab-threats" id="t-threats">⚠️ Threats</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="tab-robust" id="t-robust">🔧 Robustness checks</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="tab-ideal" id="t-ideal">🧪 Ideal experiment</button>
-    </div>
-
-    <div class="tab-panel" role="tabpanel" id="tab-threats" aria-labelledby="t-threats">
-      <div class="crit-grid">
-        <div class="card"><span class="pill">Threat 1</span><h3>Reverse causality</h3><div class="ph">Do governments change the tax because the economy is doing badly?</div></div>
-        <div class="card"><span class="pill">Threat 2</span><h3>Omitted variables</h3><div class="ph">What else changes at the same time as the tax? Likely direction of the bias.</div></div>
-        <div class="card"><span class="pill">Threat 3</span><h3>Spillovers between countries</h3><div class="ph">Carbon leakage: activity moving to countries without a tax.</div></div>
-        <div class="card"><span class="pill">Threat 4</span><h3>How the tax is measured</h3><div class="ph">Coverage share fixed at one year; the highest rate is used when there are several.</div></div>
-      </div>
-    </div>
-
-    <div class="tab-panel" role="tabpanel" id="tab-robust" aria-labelledby="t-robust" hidden>
-      <div class="crit-grid">
-        <div class="card"><span class="pill">Paper</span><h3>The authors’ own checks</h3><div class="ph">Subsamples, SVAR vs local projections, alternative tax measure.</div></div>
-        <div class="card"><span class="pill">Our extension</span><h3>[Name of our extension]</h3><div class="ph">What we changed and why.</div></div>
-        <div class="card"><span class="pill">Our extension</span><h3>What we found</h3><div class="ph">Does the result survive? Strengths and limitations.</div></div>
-      </div>
-    </div>
-
-    <div class="tab-panel" role="tabpanel" id="tab-ideal" aria-labelledby="t-ideal" hidden>
-      <div class="crit-grid">
-        <div class="card"><span class="pill">Dream world</span><h3>The ideal experiment</h3><div class="ph">If we could randomly assign carbon taxes to countries, what would we do?</div></div>
-        <div class="card"><span class="pill">Real world</span><h3>The best feasible strategy</h3><div class="ph">E.g. an instrument, a better control group, regional or firm-level data.</div></div>
-        <div class="card"><span class="pill">Data needed</span><h3>What data we would need</h3><div class="ph">Which variables, which level (country, region, firm), which years.</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 7. EXAM QUESTIONS ================= -->
-<section id="exam">
-  <div class="wrap">
-    <div class="kicker">Test yourself</div>
-    <h2>Exam-style questions</h2>
-    <p class="lead">Three questions that get harder as you go. Try them before you reveal the answer.</p>
-
-    <div class="card q">
-      <div class="q-head"><span class="lvl l1">Question 1 · Warm-up</span></div>
-      <div class="ph">Question text (e.g. interpreting a coefficient or a chart).</div>
-      <button class="text-btn reveal" style="margin-top:12px">Show answer</button>
-      <div class="answer" hidden><div class="ph">Answer.</div></div>
-    </div>
-    <div class="card q">
-      <div class="q-head"><span class="lvl l2">Question 2 · Medium</span></div>
-      <div class="ph">Question text (e.g. an identification assumption, fixed effects).</div>
-      <button class="text-btn reveal" style="margin-top:12px">Show answer</button>
-      <div class="answer" hidden><div class="ph">Answer.</div></div>
-    </div>
-    <div class="card q">
-      <div class="q-head"><span class="lvl l3">Question 3 · Hard</span></div>
-      <div class="ph">Question text (e.g. challenging an assumption, direction of a bias, a better design).</div>
-      <button class="text-btn reveal" style="margin-top:12px">Show answer</button>
-      <div class="answer" hidden><div class="ph">Answer.</div></div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <p><strong>[Team name]</strong> · Empirical Methods, University of Zurich, HS 2026</p>
-    <p>Paper: Metcalf, G. E. &amp; Stock, J. H. (2023). <a href="https://doi.org/10.1257/mac.20210052">The Macroeconomic Impact of Europe’s Carbon Taxes</a>. AEJ: Macroeconomics 15(3): 265–286.<br>
-       Data: <a href="https://doi.org/10.38886/E164521V1">authors’ replication package</a> · World Bank Carbon Pricing Dashboard · Eurostat.</p>
-    <p>Code: <a href="#">[GitHub repository link]</a></p>
-  </div>
-</footer>
-
-<!-- ================= SUMMARY POP-UP ================= -->
-<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal">
-    <div class="modal-top s1" id="modalTop">
-      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
-      <div class="step-label" id="stepLabel">Step 1 of 3 · The big picture</div>
-      <h2 id="modalTitle">Carbon taxes and the economy</h2>
-    </div>
-    <div class="modal-body">
-      <!-- Step 1: summary -->
-      <div class="modal-step" data-step="1">
-        <div class="ph">2–3 sentences: the worry (carbon taxes kill jobs and growth) and what this paper does about it.</div>
-        <ul class="findings">
-          <li><span class="emoji">📈</span><div class="ph">Finding about GDP.</div></li>
-          <li><span class="emoji">👷</span><div class="ph">Finding about jobs.</div></li>
-          <li><span class="emoji">🏭</span><div class="ph">Finding about emissions.</div></li>
-        </ul>
-      </div>
-      <!-- Step 2: key terms -->
-      <div class="modal-step" data-step="2" hidden>
-        <p class="muted" style="margin-top:0">The economics words you’ll see on this page, explained simply.</p>
-        <div class="term-grid">
-          <div class="term"><b>Carbon tax</b><div class="ph">Definition.</div></div>
-          <div class="term"><b>Emissions Trading System (EU-ETS)</b><div class="ph">Definition.</div></div>
-          <div class="term"><b>Coverage share</b><div class="ph">Definition.</div></div>
-          <div class="term"><b>Revenue recycling</b><div class="ph">Definition.</div></div>
-          <div class="term"><b>GDP growth</b><div class="ph">Definition.</div></div>
-          <div class="term"><b>Confidence band</b><div class="ph">Definition.</div></div>
-          <div class="term"><b>Local projections</b><div class="ph">Definition.</div></div>
-          <div class="term"><b>Fixed effects</b><div class="ph">Definition.</div></div>
-        </div>
-      </div>
-      <!-- Step 3: go explore -->
-      <div class="modal-step" data-step="3" hidden>
-        <p style="margin-top:0">That’s the short version. On this page you can:</p>
-        <ul class="findings">
-          <li><span class="emoji">🗺️</span><div>Explore which countries tax carbon, and how much.</div></li>
-          <li><span class="emoji">📊</span><div>See what happened to growth, jobs and emissions.</div></li>
-          <li><span class="emoji">🧐</span><div>Read our critique and robustness checks.</div></li>
-          <li><span class="emoji">📝</span><div>Test yourself with exam questions.</div></li>
-        </ul>
-      </div>
-    </div>
-    <div class="modal-foot">
-      <button class="btn btn-ghost" id="prevBtn" style="padding:10px 18px">← Back</button>
-      <div class="dots" id="dots"><i></i><i></i><i></i></div>
-      <button class="btn btn-primary" id="nextBtn" style="padding:10px 18px">Next →</button>
-    </div>
-  </div>
+    </div></section>
+  </main>
 </div>
 
-<div class="tooltip" id="tooltip" role="tooltip"></div>
-
-<script>
-/* =====================================================================
-   DATA
-   ===================================================================== */
-
-// Table 1 of Metcalf & Stock (2023): countries with a carbon tax.
-// rate = US$ per ton CO2 in 2018, coverage = share of 2019 GHG emissions covered,
-// recycling = stated intention to recycle revenue, revenue = US$ millions in 2018.
-const TAX = {
-  DNK: { year: 1992, rate: 24.92,  recycling: true,  coverage: 40, revenue: 543.4 },
-  EST: { year: 2000, rate: 3.65,   recycling: false, coverage: 3,  revenue: 2.8 },
-  FIN: { year: 1990, rate: 70.65,  recycling: true,  coverage: 36, revenue: 1458.6 },
-  FRA: { year: 2014, rate: 57.57,  recycling: false, coverage: 35, revenue: 9263.0 },
-  ISL: { year: 2010, rate: 25.88,  recycling: false, coverage: 29, revenue: 44.0 },
-  IRL: { year: 2010, rate: 24.92,  recycling: false, coverage: 49, revenue: 488.8 },
-  LVA: { year: 2004, rate: 9.01,   recycling: false, coverage: 15, revenue: 9.1 },
-  NOR: { year: 1991, rate: 49.30,  recycling: true,  coverage: 62, revenue: 1659.8 },
-  POL: { year: 1990, rate: 0.16,   recycling: false, coverage: 4,  revenue: 1.2 },
-  PRT: { year: 2015, rate: 11.54,  recycling: true,  coverage: 29, revenue: 154.9 },
-  SVN: { year: 1996, rate: 29.74,  recycling: false, coverage: 24, revenue: 83.1 },
-  ESP: { year: 2014, rate: 30.87,  recycling: false, coverage: 3,  revenue: 123.6 },
-  SWE: { year: 1991, rate: 128.91, recycling: true,  coverage: 40, revenue: 2572.3 },
-  CHE: { year: 2008, rate: 80.70,  recycling: true,  coverage: 33, revenue: 1177.7 },
-  GBR: { year: 2013, rate: 25.71,  recycling: false, coverage: 23, revenue: 1091.0 },
-};
-
-// Tile-map layout: [column, row, name]. Rough geographic positions.
-// TODO: check this list against the countries in your dataset.
-const TILES = {
-  ISL: [0,0,"Iceland"],   NOR: [4,0,"Norway"],   SWE: [5,0,"Sweden"],   FIN: [6,0,"Finland"],
-  IRL: [1,1,"Ireland"],   GBR: [2,1,"United Kingdom"], DNK: [4,1,"Denmark"], EST: [6,1,"Estonia"],
-  NLD: [3,2,"Netherlands"], DEU: [4,2,"Germany"], POL: [5,2,"Poland"],   LVA: [6,2,"Latvia"],
-  BEL: [3,3,"Belgium"],   CZE: [4,3,"Czechia"],  SVK: [5,3,"Slovakia"], LTU: [6,3,"Lithuania"],
-  FRA: [2,4,"France"],    LUX: [3,4,"Luxembourg"], AUT: [4,4,"Austria"], HUN: [5,4,"Hungary"], ROU: [6,4,"Romania"],
-  PRT: [0,5,"Portugal"],  ESP: [1,5,"Spain"],    CHE: [3,5,"Switzerland"], SVN: [4,5,"Slovenia"], HRV: [5,5,"Croatia"], BGR: [6,5,"Bulgaria"],
-  ITA: [3,6,"Italy"],     GRC: [6,6,"Greece"],   CYP: [7,6,"Cyprus"],
-  MLT: [3,7,"Malta"],
-};
-
-// Events shown in the timeline besides each country's tax introduction.
-const ETS_EVENTS = [
-  { year: 2005, text: "EU Emissions Trading System starts (Phase I): power plants and heavy industry need permits for their CO₂." },
-  { year: 2008, text: "ETS Phase II begins. Norway, Iceland and Liechtenstein join." },
-  { year: 2013, text: "ETS Phase III adds more sectors. Croatia joins." },
-];
-
-/* ---------------------------------------------------------------------
-   RESULTS: fill these in with your numbers.
-   Each entry is one line chart: arrays of length 7 (years 0..6 after the tax).
-   est = point estimate; lo95/hi95 and lo67/hi67 = confidence bands.
-   Leave as null to show a placeholder.
-
-   Example:
-   RESULTS.gdp.restricted.full = {
-     est:  [0.1, 0.3, 0.2, ...],
-     lo95: [...], hi95: [...], lo67: [...], hi67: [...]
-   };
-   --------------------------------------------------------------------- */
-const OUTCOMES = ["gdp", "emp", "ems"];
-const MODELS   = ["unrestricted", "restricted"];
-const SAMPLES  = ["full", "recycling", "large"];
-const RESULTS = {};
-OUTCOMES.forEach(o => { RESULTS[o] = {}; MODELS.forEach(m => { RESULTS[o][m] = {}; SAMPLES.forEach(s => RESULTS[o][m][s] = null); }); });
-
-// TABLE: per outcome/model/sample, arrays of length 7 for the paper's and our coefficients + standard errors.
-// Leave null to show dashes.
-// Example: TABLE.gdp.restricted.full = { paper: [...], paperSE: [...], ours: [...], oursSE: [...] };
-const TABLE = {};
-OUTCOMES.forEach(o => { TABLE[o] = {}; MODELS.forEach(m => { TABLE[o][m] = {}; SAMPLES.forEach(s => TABLE[o][m][s] = null); }); });
-
-const OUTCOME_LABEL = { gdp: "GDP growth", emp: "employment growth", ems: "the level of emissions (covered sectors)" };
-const SAMPLE_LABEL  = { full: "all 31 countries", recycling: "revenue-recycling countries", large: "large carbon tax countries" };
-
-/* =====================================================================
-   HELPERS
-   ===================================================================== */
-const $ = (s, el = document) => el.querySelector(s);
-const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const NS = "http://www.w3.org/2000/svg";
-const svgEl = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
-const tooltip = $("#tooltip");
-function showTip(html, x, y) {
-  tooltip.innerHTML = html; tooltip.style.opacity = 1;
-  const w = tooltip.offsetWidth, h = tooltip.offsetHeight;
-  let left = x + 14, top = y - h - 10;
-  if (left + w > window.innerWidth - 8) left = x - w - 14;
-  if (top < 8) top = y + 16;
-  tooltip.style.left = left + "px"; tooltip.style.top = top + "px";
-}
-function hideTip() { tooltip.style.opacity = 0; }
-function setPressed(group, btn) { $$("button", group).forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false")); }
-const fmt = (v, d = 2) => (v === null || v === undefined || isNaN(v)) ? "–" : Number(v).toFixed(d);
-
-/* =====================================================================
-   SUMMARY POP-UP
-   ===================================================================== */
-const modal = $("#modal");
-const STEP_META = [
-  { label: "Step 1 of 3 · The big picture", title: "Carbon taxes and the economy", cls: "s1" },
-  { label: "Step 2 of 3 · Key terms",       title: "Speak the language",          cls: "s2" },
-  { label: "Step 3 of 3 · Your turn",       title: "Now explore the data",         cls: "s3" },
-];
-let step = 1;
-function renderStep() {
-  $$(".modal-step").forEach(el => el.hidden = Number(el.dataset.step) !== step);
-  const m = STEP_META[step - 1];
-  $("#modalTop").className = "modal-top " + m.cls;
-  $("#stepLabel").textContent = m.label;
-  $("#modalTitle").textContent = m.title;
-  $$("#dots i").forEach((d, i) => d.classList.toggle("on", i === step - 1));
-  $("#prevBtn").style.visibility = step === 1 ? "hidden" : "visible";
-  $("#nextBtn").textContent = step === 3 ? "Let’s go 🚀" : "Next →";
-}
-function openModal(s = 1) { step = s; renderStep(); modal.classList.add("open"); $("#nextBtn").focus(); }
-function closeModal() { modal.classList.remove("open"); }
-$("#openSummary").onclick = () => openModal(1);
-$("#openSummary2").onclick = () => openModal(2);
-$("#modalClose").onclick = closeModal;
-$("#prevBtn").onclick = () => { if (step > 1) { step--; renderStep(); } };
-$("#nextBtn").onclick = () => { if (step < 3) { step++; renderStep(); } else { closeModal(); location.hash = "#map"; } };
-modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
-// Pop up automatically on the first visit
-let seen = false;
-try { seen = sessionStorage.getItem("summarySeen") === "1"; sessionStorage.setItem("summarySeen", "1"); } catch (e) {}
-if (!seen) setTimeout(() => openModal(1), 900);
-
-/* =====================================================================
-   TILE MAP + YEAR SLIDER
-   ===================================================================== */
-const RAMP = ["var(--seq-150)", "var(--seq-300)", "var(--seq-450)", "var(--seq-550)", "var(--seq-700)"];
-const DARK_TEXT_STEPS = 2; // first 2 ramp steps are light: use dark text on them
-const METRICS = {
-  rate:     { bins: [10, 25, 50, 80], labels: ["< $10", "$10–25", "$25–50", "$50–80", "> $80"], value: c => c.rate },
-  coverage: { bins: [10, 25, 40, 55], labels: ["< 10%", "10–25%", "25–40%", "40–55%", "> 55%"], value: c => c.coverage },
-};
-let metric = "rate", year = 2018, selected = null;
-
-function binIndex(v, bins) { let i = 0; while (i < bins.length && v >= bins[i]) i++; return i; }
-function tileStyle(code) {
-  const c = TAX[code];
-  if (!c || c.year > year) return { fill: "var(--grey-tile)", text: "#8a8a85" };
-  if (metric === "recycling") return c.recycling ? { fill: "var(--cat-1)", text: "#fff" } : { fill: "var(--cat-2)", text: "#fff" };
-  const i = binIndex(METRICS[metric].value(c), METRICS[metric].bins);
-  return { fill: RAMP[i], text: i < DARK_TEXT_STEPS ? "#191919" : "#fff" };
-}
-
-const T = 58, G = 4; // tile size, gap
-const mapSvg = $("#tileMap");
-mapSvg.setAttribute("viewBox", `0 0 ${8 * (T + G)} ${8 * (T + G)}`);
-const tileEls = {};
-Object.entries(TILES).forEach(([code, [col, row, name]]) => {
-  const g = svgEl("g", { class: "tile", transform: `translate(${col * (T + G)},${row * (T + G)})`, tabindex: 0, role: "button", "aria-label": name });
-  const r = svgEl("rect", { width: T, height: T, rx: 10 });
-  const t = svgEl("text", { x: T / 2, y: T / 2 }); t.textContent = code;
-  g.append(r, t); mapSvg.append(g);
-  tileEls[code] = { g, r, t };
-  g.addEventListener("mousemove", e => showTip(tipHtml(code), e.clientX, e.clientY));
-  g.addEventListener("mouseleave", hideTip);
-  g.addEventListener("click", () => selectCountry(code));
-  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectCountry(code); } });
-});
-
-function tipHtml(code) {
-  const name = TILES[code][2], c = TAX[code];
-  if (!c) return `<b>${name}</b><br>No carbon tax (part of EU-ETS only)`;
-  if (c.year > year) return `<b>${name}</b><br>No carbon tax yet in ${year}<br>Introduced in ${c.year}`;
-  return `<b>${name}</b><br>Since ${c.year} · $${fmt(c.rate)}/t (2018)<br>${c.coverage}% of emissions covered`;
-}
-
-function selectCountry(code) {
-  selected = code;
-  Object.entries(tileEls).forEach(([k, el]) => el.g.classList.toggle("selected", k === code));
-  const name = TILES[code][2], c = TAX[code], p = $("#infoPanel");
-  if (!c) {
-    p.innerHTML = `<h3>${name}</h3><p class="muted">No national carbon tax. ${name} is in the sample because it takes part in the EU Emissions Trading System.</p>`;
-    return;
-  }
-  p.innerHTML = `<h3>${name}</h3>
-    <p class="muted">${c.year > year ? `No carbon tax yet in ${year}.` : `Carbon tax in place since ${c.year}.`}</p>
-    <dl>
-      <dt>Introduced</dt><dd>${c.year}</dd>
-      <dt>Rate in 2018</dt><dd>$${fmt(c.rate)} per ton CO₂</dd>
-      <dt>Emissions covered</dt><dd>${c.coverage}%</dd>
-      <dt>Revenue recycling</dt><dd>${c.recycling ? "Yes" : "No"}</dd>
-      <dt>Revenue 2018</dt><dd>$${c.revenue.toLocaleString("en-US")} m</dd>
-    </dl>`;
-}
-
-function renderMap() {
-  Object.entries(tileEls).forEach(([code, el]) => {
-    const s = tileStyle(code);
-    el.r.setAttribute("fill", s.fill);
-    el.t.setAttribute("fill", s.text);
-  });
-  const leg = $("#mapLegend");
-  let items;
-  if (metric === "recycling") items = [["var(--cat-1)", "Revenue recycled (tax cuts)"], ["var(--cat-2)", "Not recycled"]];
-  else items = METRICS[metric].labels.map((l, i) => [RAMP[i], l]);
-  items.push(["var(--grey-tile)", "No carbon tax"]);
-  leg.innerHTML = items.map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join("");
-  const n = Object.values(TAX).filter(c => c.year <= year).length;
-  mapSvg.setAttribute("aria-label", `Tile map: in ${year}, ${n} of 31 countries have a carbon tax.`);
-  if (selected) selectCountry(selected);
-  renderMapTable();
-}
-
-function renderMapTable() {
-  const rows = Object.entries(TAX).sort((a, b) => a[1].year - b[1].year).map(([code, c]) =>
-    `<tr><td>${TILES[code][2]}</td><td>${c.year}</td><td>${fmt(c.rate)}</td><td>${c.coverage}%</td><td>${c.recycling ? "Yes" : "No"}</td></tr>`).join("");
-  $("#mapTableWrap").innerHTML = `<table class="data" style="margin-top:12px"><thead><tr><th>Country</th><th>Since</th><th>$/t 2018</th><th>Covered</th><th>Recycling</th></tr></thead><tbody>${rows}</tbody></table>`;
-}
-$("#toggleMapTable").onclick = e => { const w = $("#mapTableWrap"); w.hidden = !w.hidden; e.target.textContent = w.hidden ? "Show as table" : "Hide table"; };
-
-$$("[data-metric]").forEach(b => b.onclick = () => { metric = b.dataset.metric; setPressed(b.parentElement, b); renderMap(); });
-const slider = $("#yearSlider");
-slider.oninput = () => { year = +slider.value; $("#yearLabel").textContent = year; renderMap(); };
-let playTimer = null;
-$("#playBtn").onclick = () => {
-  const btn = $("#playBtn");
-  if (playTimer) { clearInterval(playTimer); playTimer = null; btn.textContent = "▶"; btn.setAttribute("aria-label", "Play timeline"); return; }
-  if (year >= 2018) year = 1989;
-  btn.textContent = "❚❚"; btn.setAttribute("aria-label", "Pause timeline");
-  playTimer = setInterval(() => {
-    year++; slider.value = year; $("#yearLabel").textContent = year; renderMap();
-    if (year >= 2018) { clearInterval(playTimer); playTimer = null; btn.textContent = "▶"; btn.setAttribute("aria-label", "Play timeline"); }
-  }, 350);
-};
-renderMap();
-
-/* =====================================================================
-   TIMELINE
-   ===================================================================== */
-(function buildTimeline() {
-  const byYear = {};
-  Object.entries(TAX).forEach(([code, c]) => (byYear[c.year] = byYear[c.year] || []).push(TILES[code][2]));
-  const items = Object.entries(byYear).map(([y, names]) => ({ year: +y, type: "tax", text: `${names.join(" & ")} introduce${names.length > 1 ? "" : "s"} a carbon tax.` }));
-  ETS_EVENTS.forEach(e => items.push({ ...e, type: "ets" }));
-  items.sort((a, b) => a.year - b.year || (a.type === "ets" ? -1 : 1));
-  $("#timelineList").innerHTML = items.map(it => `
-    <div class="tl-item ${it.type}">
-      <div class="tl-year">${it.year}<span class="tl-tag ${it.type}">${it.type === "ets" ? "EU-ETS" : "Carbon tax"}</span></div>
-      <div class="tl-body">${it.text}</div>
-    </div>`).join("") +
-    `<div class="tl-item"><div class="ph">Optional: add context, e.g. why the Nordic countries were first (Green Tax Reforms).</div></div>`;
-})();
-
-/* =====================================================================
-   RESULTS: IMPULSE RESPONSE CHART + TABLE
-   ===================================================================== */
-let outcome = "gdp", model = "restricted", sample = "full";
-
-function drawIRF() {
-  const data = RESULTS[outcome][model][sample];
-  $("#irfTitle").textContent = `Effect on ${OUTCOME_LABEL[outcome]}: ${model} model, ${SAMPLE_LABEL[sample]}`;
-  const wrap = $("#irfWrap");
-  if (!data) {
-    wrap.innerHTML = `<div class="ph chart-ph">Chart: effect on ${OUTCOME_LABEL[outcome]} (${model}, ${SAMPLE_LABEL[sample]}).<br>Add the numbers in the RESULTS object in index.html.</div>`;
-    $("#irfLegend").style.visibility = "hidden";
-    return;
-  }
-  $("#irfLegend").style.visibility = "visible";
-  const W = 640, H = 340, m = { t: 16, r: 16, b: 44, l: 48 };
-  const n = data.est.length, hs = [...Array(n).keys()];
-  const all = [...data.lo95, ...data.hi95, ...data.est].filter(v => v != null);
-  const maxAbs = Math.max(1, Math.ceil(Math.max(...all.map(Math.abs))));
-  const x = h => m.l + (h / (n - 1)) * (W - m.l - m.r);
-  const y = v => m.t + (1 - (v + maxAbs) / (2 * maxAbs)) * (H - m.t - m.b);
-  const svg = svgEl("svg", { id: "irf", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": $("#irfTitle").textContent });
-
-  // grid + y axis
-  const grid = svgEl("g", { class: "grid axis" });
-  const step = maxAbs <= 2 ? 1 : maxAbs <= 6 ? 2 : 5;
-  for (let v = -maxAbs; v <= maxAbs + 1e-9; v += step) {
-    grid.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }));
-    const t = svgEl("text", { x: m.l - 8, y: y(v), "text-anchor": "end", "dominant-baseline": "central" }); t.textContent = v; grid.append(t);
-  }
-  hs.forEach(h => { const t = svgEl("text", { x: x(h), y: H - m.b + 20, "text-anchor": "middle" }); t.textContent = h; grid.append(t); });
-  const xl = svgEl("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle" }); xl.textContent = "Years after the tax"; grid.append(xl);
-  const yl = svgEl("text", { x: 12, y: (m.t + H - m.b) / 2, "text-anchor": "middle", transform: `rotate(-90 12 ${(m.t + H - m.b) / 2})` }); yl.textContent = "Percentage points"; grid.append(yl);
-  svg.append(grid);
-
-  const band = (lo, hi, op) => {
-    const pts = hs.map(h => `${x(h)},${y(hi[h])}`).concat(hs.slice().reverse().map(h => `${x(h)},${y(lo[h])}`));
-    svg.append(svgEl("polygon", { points: pts.join(" "), fill: "#257de0", "fill-opacity": op }));
-  };
-  band(data.lo95, data.hi95, 0.15);
-  band(data.lo67, data.hi67, 0.3);
-  svg.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: "#191919", "stroke-width": 1.2 }));
-  svg.append(svgEl("polyline", { points: hs.map(h => `${x(h)},${y(data.est[h])}`).join(" "), fill: "none", stroke: "#257de0", "stroke-width": 2.5, "stroke-linejoin": "round" }));
-  hs.forEach(h => svg.append(svgEl("circle", { cx: x(h), cy: y(data.est[h]), r: 4, fill: "#257de0", stroke: "#fff", "stroke-width": 2 })));
-
-  // hover crosshair
-  const cross = svgEl("line", { y1: m.t, y2: H - m.b, stroke: "#999", "stroke-dasharray": "3 3", visibility: "hidden" });
-  svg.append(cross);
-  const hit = svgEl("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" });
-  hit.addEventListener("mousemove", e => {
-    const pt = svg.getBoundingClientRect();
-    const sx = (e.clientX - pt.left) * (W / pt.width);
-    const h = Math.max(0, Math.min(n - 1, Math.round((sx - m.l) / ((W - m.l - m.r) / (n - 1)))));
-    cross.setAttribute("x1", x(h)); cross.setAttribute("x2", x(h)); cross.setAttribute("visibility", "visible");
-    showTip(`<b>Year ${h}</b><br>Effect: ${fmt(data.est[h])} pp<br>95% band: ${fmt(data.lo95[h])} to ${fmt(data.hi95[h])}`, e.clientX, e.clientY);
-  });
-  hit.addEventListener("mouseleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
-  svg.append(hit);
-  wrap.innerHTML = ""; wrap.append(svg);
-}
-
-function drawTable() {
-  const d = TABLE[outcome][model][sample];
-  $("#tableCaption").textContent = `Effect on ${OUTCOME_LABEL[outcome]} in percentage points (${model} model, ${SAMPLE_LABEL[sample]}).`;
-  const cell = (arr, se, h) => d && arr ? `${fmt(arr[h])}<br><span class="muted">(${fmt(se ? se[h] : null)})</span>` : "–";
-  const rows = [...Array(7).keys()].map(h =>
-    `<tr><td>Year ${h}</td><td>${cell(d && d.paper, d && d.paperSE, h)}</td><td>${cell(d && d.ours, d && d.oursSE, h)}</td></tr>`).join("");
-  $("#resultsTable").innerHTML = `<table class="data"><thead><tr><th>Horizon</th><th>Paper</th><th>Our replication</th></tr></thead><tbody>${rows}</tbody></table>`;
-}
-
-function renderResults() { drawIRF(); drawTable(); }
-$$("[data-outcome]").forEach(b => b.onclick = () => { outcome = b.dataset.outcome; setPressed(b.parentElement, b); renderResults(); });
-$$("[data-model]").forEach(b => b.onclick = () => { model = b.dataset.model; setPressed(b.parentElement, b); renderResults(); });
-$$("[data-sample]").forEach(b => b.onclick = () => { sample = b.dataset.sample; setPressed(b.parentElement, b); renderResults(); });
-renderResults();
-
-/* =====================================================================
-   CRITIQUE TABS + EXAM ANSWERS
-   ===================================================================== */
-$$(".tab").forEach(tab => tab.onclick = () => {
-  $$(".tab").forEach(t => { const on = t === tab; t.setAttribute("aria-selected", on); $("#" + t.getAttribute("aria-controls")).hidden = !on; });
-});
-$$(".reveal").forEach(b => b.onclick = () => {
-  const a = b.nextElementSibling; a.hidden = !a.hidden; b.textContent = a.hidden ? "Show answer" : "Hide answer";
-});
-</script>
+<script src="data/ps4-data.js"></script>
+<script src="content/site-text.js"></script>
+<script src="shared/fg-core.js"></script>
+<script src="shared/fg-illustrations.js"></script>
+<script src="components/landing/landing.js"></script>
+<script src="components/scenario/scenario.js"></script>
+<script src="components/map/map-geo.js"></script>
+<script src="components/map/map.js"></script>
+<script src="components/results-chart/results-chart.js"></script>
+<script src="components/table/table.js"></script>
+<script src="components/extension/extension.js"></script>
+<script src="components/lottery/lottery-geo.js"></script>
+<script src="components/lottery/lottery.js"></script>
+<script src="components/verdict/verdict.js"></script>
+<script src="components/quiz/core/ps4-core.js"></script>
+<script src="components/quiz/core/icons.js"></script>
+<script src="components/quiz/core/quiz.js"></script>
+<script src="shared/site-shell.js"></script>
 </body>
 </html>

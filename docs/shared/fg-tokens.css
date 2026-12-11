@@ -1,0 +1,102 @@
+/* =====================================================================
+   Field Notes: shared design tokens (creative round 2, 8 Dec 2026)
+   ---------------------------------------------------------------------
+   Every token lives on the .fg scope class, never on :root, so nothing
+   leaks into the host site. To adopt the identity site-wide,
+   the host can add class="fg" to <body> or copy these variables.
+   Fonts are self-hosted (SIL OFL) under family names prefixed "FG " so
+   they cannot collide with the host's own @font-face rules.
+   ===================================================================== */
+
+@font-face { font-family: "FG Spectral"; font-style: normal; font-weight: 300; font-display: swap; src: url("fonts/spectral-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "FG Spectral"; font-style: italic; font-weight: 300; font-display: swap; src: url("fonts/spectral-latin-300-italic.woff2") format("woff2"); }
+@font-face { font-family: "FG Spectral"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/spectral-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "FG Spectral"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/spectral-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "FG Spectral"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/spectral-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "FG Spectral"; font-style: italic; font-weight: 500; font-display: swap; src: url("fonts/spectral-latin-500-italic.woff2") format("woff2"); }
+@font-face { font-family: "FG Hanken"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/hanken-grotesk-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "FG Hanken"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/hanken-grotesk-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "FG Hanken"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/hanken-grotesk-latin-600-normal.woff2") format("woff2"); }
+
+.fg {
+  /* ---- Base palette (the team's six, unchanged) ---- */
+  --fg-paper: #F8F7F2;
+  --fg-sage: #DCE8D6;
+  --fg-sky: #D6E5ED;
+  --fg-sun: #F1DDA4;
+  --fg-clay: #DEB5A0;
+  --fg-ink: #36433D;
+
+  /* ---- Ramps. Contrast on paper in brackets (WCAG 2.x).
+         50 = whisper wash, 100 = base, 200 = band edge,
+         500 = data marks and icons (>= 3:1), 700 = text (>= 4.5:1) ---- */
+  --fg-sage-50: #EEF4EA;  --fg-sage-100: #DCE8D6; --fg-sage-200: #B4CDAA; --fg-sage-500: #5C8653; /* 3.9 */ --fg-sage-700: #3E6438; /* 6.4 */
+  --fg-sky-50: #EBF2F6;   --fg-sky-100: #D6E5ED;  --fg-sky-200: #A9C7D7;  --fg-sky-500: #4D7F9C;  /* 4.1 */ --fg-sky-700: #2F5C78;  /* 6.7 */
+  --fg-sun-50: #FAF0D2;   --fg-sun-100: #F1DDA4;  --fg-sun-200: #E5C46F;  --fg-sun-500: #94722A;  /* 4.2 */ --fg-sun-700: #6E531B;  /* 6.7 */
+  --fg-clay-50: #F3E4DB;  --fg-clay-100: #DEB5A0; --fg-clay-200: #CC9479; --fg-clay-500: #B0705A; /* 3.7 */ --fg-clay-700: #94553F; /* 5.4 */
+  --fg-ink-900: #36433D; /* 9.7 body text, outlines */
+  --fg-ink-700: #4F5C56; /* 6.5 secondary text */
+  --fg-ink-600: #66716B; /* 4.7 notes, axis labels (smallest text colour) */
+  --fg-ink-400: #9AA39E; /* 2.4 decorative only: pencil guesses use ink-600 */
+  --fg-ink-200: #C9CEC9; /* hairlines, gridlines */
+  --fg-ink-100: #E4E7E1; /* mist: neutral wash */
+
+  /* ---- Semantic roles (use these in components, not the ramps) ---- */
+  --fg-bg: var(--fg-paper);
+  --fg-text: var(--fg-ink-900);
+  --fg-text-2: var(--fg-ink-700);
+  --fg-text-3: var(--fg-ink-600);
+  --fg-rule: var(--fg-ink-200);
+  --fg-env: var(--fg-sage-700);        /* environmental outcome: line, text */
+  --fg-env-mark: var(--fg-sage-500);
+  --fg-env-band: var(--fg-sage-100);
+  --fg-env-band-edge: var(--fg-sage-200);
+  --fg-econ: var(--fg-sky-700);        /* economic outcomes */
+  --fg-econ-mark: var(--fg-sky-500);
+  --fg-econ-band: var(--fg-sky-100);
+  --fg-econ-band-edge: var(--fg-sky-200);
+  --fg-find: var(--fg-sun-100);        /* discoveries, highlights, "look here" */
+  --fg-find-strong: var(--fg-sun-500);
+  --fg-doubt: var(--fg-clay-700);      /* limitations, crisis years, caution */
+  --fg-doubt-wash: var(--fg-clay-50);
+  --fg-doubt-line: var(--fg-clay-500);
+  --fg-pencil: var(--fg-ink-600);      /* visitor's own guesses */
+  --fg-focus: var(--fg-sky-700);
+
+  /* ---- Type. Spectral (Production Type) for voice, Hanken Grotesk for
+         interface and numbers (tabular figures). ---- */
+  --fg-serif: "FG Spectral", "Spectral", Georgia, "Times New Roman", serif;
+  --fg-sans: "FG Hanken", "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  /* Scale after Bringhurst's classic sequence (12 14 16 18 21 24 36 48) */
+  --fg-fs-note: 0.8125rem;   /* 13 source notes, axis ticks */
+  --fg-fs-ui: 0.9375rem;     /* 15 controls, labels */
+  --fg-fs-body: 1.0625rem;   /* 17 body */
+  --fg-fs-lead: 1.3125rem;   /* 21 lead, margin notes */
+  --fg-fs-title: 2.25rem;    /* 36 component title */
+  --fg-fs-hero: clamp(2.4rem, 1.5rem + 3.4vw, 3.75rem); /* 38 to 60 */
+  --fg-lh-tight: 1.12;
+  --fg-lh-body: 1.6;
+  --fg-measure: 36rem;       /* ~70 characters */
+
+  /* ---- Space (4 px base) ---- */
+  --fg-s1: 0.25rem; --fg-s2: 0.5rem; --fg-s3: 0.75rem; --fg-s4: 1rem;
+  --fg-s5: 1.5rem;  --fg-s6: 2rem;   --fg-s7: 3rem;    --fg-s8: 4.5rem;
+
+  /* ---- Line and shape ---- */
+  --fg-stroke: 1.3px;          /* illustration outline */
+  --fg-stroke-data: 1.75px;    /* estimate lines */
+  --fg-hair: 1px;              /* gridlines, rules */
+  --fg-radius: 10px;           /* buttons and inputs only; no cards */
+  --fg-wash-dx: 2.2;           /* misregistered colour wash offset (SVG units per 100) */
+  --fg-wash-dy: 1.8;
+
+  /* ---- Motion ---- */
+  --fg-ease: cubic-bezier(.3, .7, .2, 1);
+  --fg-swing: cubic-bezier(.34, 1.4, .5, 1); /* the scale's settle */
+  --fg-t-quick: 160ms;
+  --fg-t-move: 700ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg { --fg-t-quick: 1ms; --fg-t-move: 1ms; }
+}

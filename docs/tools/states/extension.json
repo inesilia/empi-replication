@@ -1,0 +1,7 @@
+{
+ "file": "components/extension/index.html",
+ "states": [
+  "",
+  "document.querySelectorAll('details').forEach(d=>d.open=true)"
+ ]
+}

@@ -1,0 +1,260 @@
+/* =====================================================================
+   Field Notes: scoped base styles. Every selector starts with .fg, so
+   the host page keeps its own styles. Components add their own file
+   (scoped under .fg-<component>).
+   ===================================================================== */
+
+.fg {
+  color: var(--fg-text);
+  font-family: var(--fg-sans);
+  font-size: var(--fg-fs-body);
+  line-height: var(--fg-lh-body);
+  font-variant-numeric: tabular-nums lining-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.fg *, .fg *::before, .fg *::after { box-sizing: border-box; }
+.fg svg { overflow: visible; }
+
+/* ---- A component sits directly on paper: no card, no shadow ---- */
+.fg-component {
+  position: relative;
+  background: var(--fg-bg);
+  padding: var(--fg-s7) clamp(1rem, 4vw, 3rem);
+  container-type: inline-size;
+}
+.fg-component > * { max-width: 72rem; margin-left: auto; margin-right: auto; }
+
+/* ---- Voice ---- */
+.fg .fg-title {
+  font-family: var(--fg-serif);
+  font-weight: 300;
+  font-size: var(--fg-fs-title);
+  line-height: var(--fg-lh-tight);
+  letter-spacing: -0.012em;
+  margin: 0 0 var(--fg-s3);
+  max-width: 22ch;
+  text-wrap: balance;
+}
+.fg .fg-title--hero { font-size: var(--fg-fs-hero); max-width: 14ch; letter-spacing: -0.02em; }
+.fg .fg-lead {
+  font-family: var(--fg-serif);
+  font-size: var(--fg-fs-lead);
+  line-height: 1.45;
+  color: var(--fg-text-2);
+  margin: 0 0 var(--fg-s5);
+  max-width: var(--fg-measure);
+  text-wrap: pretty;
+}
+.fg p { margin: 0 0 var(--fg-s4); max-width: var(--fg-measure); }
+.fg .fg-ask {                       /* the question put to the visitor */
+  font-family: var(--fg-serif);
+  font-style: italic;
+  font-size: var(--fg-fs-lead);
+  line-height: 1.35;
+  margin: 0 0 var(--fg-s3);
+}
+.fg .fg-num { font-family: var(--fg-sans); font-weight: 600; white-space: nowrap; }
+.fg .fg-env-text { color: var(--fg-env); }
+.fg .fg-econ-text { color: var(--fg-econ); }
+.fg .fg-doubt-text { color: var(--fg-doubt); }
+
+/* Highlighter: a sunlight swash under a phrase, for discoveries only */
+.fg .fg-mark {
+  background: linear-gradient(transparent 58%, var(--fg-find) 58%, var(--fg-find) 92%, transparent 92%);
+  padding: 0 .12em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* ---- Margin note: our own research voice (from direction B) ---- */
+.fg .fg-note {
+  position: relative;
+  font-family: var(--fg-serif);
+  font-style: italic;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--fg-text-2);
+  padding-left: 2.1rem;
+  max-width: 24rem;
+  margin: 0 0 var(--fg-s4);
+}
+.fg .fg-note__glyph { position: absolute; left: 0; top: .1rem; width: 1.5rem; height: 1.5rem; }
+.fg .fg-note b, .fg .fg-note strong { font-weight: 500; font-style: normal; font-family: var(--fg-sans); font-size: .95em; }
+
+/* ---- Source note ---- */
+.fg .fg-source {
+  font-size: var(--fg-fs-note);
+  line-height: 1.5;
+  color: var(--fg-text-3);
+  max-width: 44rem;
+  margin: var(--fg-s5) 0 0;
+}
+
+/* ---- Buttons: outline on paper; the one main action gets sunlight ---- */
+.fg .fg-btn {
+  appearance: none;
+  font: 500 var(--fg-fs-ui)/1.2 var(--fg-sans);
+  color: var(--fg-text);
+  background: transparent;
+  border: 1px solid var(--fg-ink-700);
+  border-radius: var(--fg-radius);
+  padding: .62rem 1.05rem;
+  min-height: 44px;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: .5rem;
+  transition: background-color var(--fg-t-quick) var(--fg-ease), border-color var(--fg-t-quick), transform var(--fg-t-quick);
+}
+.fg .fg-btn:hover { background: var(--fg-ink-100); }
+.fg .fg-btn:active { transform: translateY(1px); }
+.fg .fg-btn--main { background: var(--fg-sun-100); border-color: var(--fg-ink-900); }
+.fg .fg-btn--main:hover { background: var(--fg-sun-200); }
+.fg .fg-btn--quiet { border-color: transparent; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; padding-left: .4rem; padding-right: .4rem; }
+.fg .fg-btn--quiet:hover { background: transparent; text-decoration-color: var(--fg-sun-500); text-decoration-thickness: 2px; }
+.fg .fg-btn[disabled], .fg .fg-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; background: transparent; }
+.fg .fg-btn svg { width: 1.25rem; height: 1.25rem; flex: none; }
+
+/* ---- Focus: always visible, sky, offset from the shape ---- */
+.fg :focus { outline: none; }
+.fg :focus-visible {
+  outline: 2px solid var(--fg-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---- Choice: drawn radio circles, ticked in pencil ---- */
+.fg .fg-choices { display: flex; flex-wrap: wrap; gap: .35rem .5rem; margin: 0; padding: 0; border: 0; }
+.fg .fg-choices legend { font-size: var(--fg-fs-ui); font-weight: 500; padding: 0; margin-bottom: .35rem; }
+.fg .fg-choice { position: relative; display: inline-flex; }
+.fg .fg-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.fg .fg-choice span {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-size: var(--fg-fs-ui);
+  padding: .42rem .7rem .42rem .5rem;
+  min-height: 40px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color var(--fg-t-quick);
+}
+.fg .fg-choice span::before {
+  content: ""; width: 1rem; height: 1rem; flex: none;
+  border: 1.3px solid var(--fg-ink-700); border-radius: 50%;
+  background: var(--fg-paper) center / 80% no-repeat;
+}
+.fg .fg-choice span:hover { background: var(--fg-ink-100); }
+.fg .fg-choice input:checked + span { background: var(--fg-sun-50); }
+.fg .fg-choice input:checked + span::before {
+  border-color: var(--fg-ink-900);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.6c1.3 1.1 2.2 2.2 2.9 3.4C7.6 8.4 9.9 5.6 13.2 3.4' fill='none' stroke='%2336433D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.fg .fg-choice input:focus-visible + span { outline: 2px solid var(--fg-focus); outline-offset: 2px; }
+
+/* ---- Switch between two or three views: words with a drawn underline ---- */
+.fg .fg-switch { display: inline-flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin: 0; padding: 0; list-style: none; }
+.fg .fg-switch button {
+  appearance: none; background: none; border: 0; cursor: pointer;
+  font: 500 var(--fg-fs-ui)/1.2 var(--fg-sans); color: var(--fg-text-2);
+  padding: .55rem .1rem .5rem; min-height: 44px;
+  display: inline-flex; align-items: center; gap: .45rem;
+  border-bottom: 2px solid transparent;
+  transition: color var(--fg-t-quick), border-color var(--fg-t-quick);
+}
+.fg .fg-switch button:hover { color: var(--fg-text); border-bottom-color: var(--fg-ink-200); }
+.fg .fg-switch button[aria-pressed="true"], .fg .fg-switch button[aria-selected="true"] { color: var(--fg-text); border-bottom-color: var(--fg-ink-900); }
+.fg .fg-switch svg { width: 1.6rem; height: 1.6rem; }
+
+/* ---- Range slider: hairline track, small brass weight as thumb ---- */
+.fg .fg-range { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; margin: 0; }
+.fg .fg-range::-webkit-slider-runnable-track { height: 2px; background: var(--fg-ink-700); border-radius: 2px; }
+.fg .fg-range::-moz-range-track { height: 2px; background: var(--fg-ink-700); }
+.fg .fg-range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 22px; height: 26px; margin-top: -21px; border: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cpath d='M11 1.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6z' fill='none' stroke='%2336433D' stroke-width='1.3'/%3E%3Cpath d='M5 10.5h12l2.5 13.5h-17z' fill='%23F1DDA4' stroke='%2336433D' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M11 7.5v3' stroke='%2336433D' stroke-width='1.3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.fg .fg-range::-moz-range-thumb {
+  width: 22px; height: 26px; border: 0; border-radius: 0; transform: translateY(-11px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cpath d='M11 1.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6z' fill='none' stroke='%2336433D' stroke-width='1.3'/%3E%3Cpath d='M5 10.5h12l2.5 13.5h-17z' fill='%23F1DDA4' stroke='%2336433D' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M11 7.5v3' stroke='%2336433D' stroke-width='1.3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.fg .fg-range:focus-visible { outline-offset: 0; }
+
+/* ---- "For the curious": the one disclosure style ---- */
+.fg .fg-more { margin: var(--fg-s5) 0 0; max-width: 44rem; border-top: 1px solid var(--fg-rule); }
+.fg .fg-more > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: .6rem;
+  padding: .75rem 0; min-height: 44px;
+  font-family: var(--fg-serif); font-style: italic; font-size: 1.0625rem; color: var(--fg-text-2);
+}
+.fg .fg-more > summary::-webkit-details-marker { display: none; }
+.fg .fg-more > summary::before {
+  content: ""; width: .9rem; height: .9rem; flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 2v10M2 7h10' stroke='%2336433D' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition: transform var(--fg-t-quick) var(--fg-ease);
+}
+.fg .fg-more[open] > summary::before { transform: rotate(45deg); }
+.fg .fg-more > summary:hover { color: var(--fg-text); }
+.fg .fg-more__body { padding: 0 0 var(--fg-s4) 1.5rem; font-size: .975rem; }
+.fg .fg-more__body p { max-width: 40rem; }
+
+/* ---- Thought-experiment stamp (hypothetical content only) ---- */
+.fg .fg-stamp {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font: 500 var(--fg-fs-ui)/1.25 var(--fg-sans);
+  color: var(--fg-doubt);
+  border: 1.3px dashed var(--fg-doubt-line);
+  border-radius: 6px;
+  padding: .35rem .7rem;
+  background: var(--fg-paper);
+  transform: rotate(-1.2deg);
+}
+
+/* ---- Provenance marks: who produced a number (paper / ours / extension) ---- */
+.fg .fg-who { display: inline-flex; align-items: center; gap: .35rem; font-size: var(--fg-fs-note); color: var(--fg-text-2); white-space: nowrap; }
+.fg .fg-who::before { content: ""; width: .7rem; height: .7rem; flex: none; border-radius: 50%; }
+.fg .fg-who--paper::before { border: 1.6px solid var(--fg-sun-500); background: var(--fg-sun-100); }
+.fg .fg-who--ours::before { background: var(--fg-ink-900); }
+.fg .fg-who--ext::before { border: 1.4px solid var(--fg-ink-900); border-radius: 1px; transform: rotate(45deg) scale(.82); }
+
+/* ---- Utilities ---- */
+.fg .fg-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.fg .fg-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fg-s3); }
+.fg [hidden] { display: none !important; }
+
+@media (max-width: 640px) {
+  .fg { --fg-fs-title: 1.85rem; --fg-fs-lead: 1.15rem; }
+  .fg-component { padding-top: var(--fg-s6); padding-bottom: var(--fg-s6); }
+}
+
+/* ---- the big "go on" button (short answer, page ends) ----
+   One per page at most. A paper slip with a hard ink shadow that
+   presses down when used. */
+.fg .fg-bigbtn {
+  display: inline-flex; flex-direction: column; gap: .15rem; text-decoration: none; color: var(--fg-text);
+  background: var(--fg-sun-100); border: 1.5px solid var(--fg-ink-900); border-radius: var(--fg-radius);
+  padding: .9rem 1.6rem 1rem 1.3rem; box-shadow: 4px 4px 0 var(--fg-ink-900);
+  transition: transform var(--fg-t-quick), box-shadow var(--fg-t-quick), background-color var(--fg-t-quick);
+}
+.fg .fg-bigbtn b { font: 400 clamp(1.35rem, 1.1rem + .9vw, 1.75rem)/1.15 var(--fg-serif); }
+.fg .fg-bigbtn span { font-size: var(--fg-fs-ui); color: var(--fg-text-2); }
+.fg .fg-bigbtn:hover { background: var(--fg-sun-200); }
+.fg .fg-bigbtn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--fg-ink-900); }
+.fg .fg-refs a { color: var(--fg-text-2); text-decoration: underline; text-decoration-color: var(--fg-ink-400); text-underline-offset: 2px; padding: 0 .1rem; }
+.fg .fg-refs a:hover { color: var(--fg-text); text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .fg .fg-bigbtn { transition: none; } }
+
+/* ---- Passages still being written (content/site-text.js) ----
+   A pencilled margin note: a small italic label and a few points on what
+   the paragraph will cover. Compact, no reserved space. */
+.fg .fg-outline, .fg span.fg-outline {
+  display: block; margin: 0; padding: .1em 0 .1em .8em;
+  border-left: 2px solid var(--fg-ink-200);
+  font: italic 400 0.9375rem/1.5 "FG Spectral", Georgia, serif;
+  color: var(--fg-text-2); text-align: left; letter-spacing: 0;
+}
+.fg .fg-outline > .fg-outline__label {
+  display: block; font-size: 0.8125rem; color: var(--fg-text-3); margin-bottom: .2em;
+}
+.fg .fg-outline__list { display: block; }
+.fg .fg-outline__item { display: block; position: relative; padding-left: 1em; }
+.fg .fg-outline__item + .fg-outline__item { margin-top: .15em; }
+.fg .fg-outline__item::before { content: "–"; position: absolute; left: 0; color: var(--fg-text-3); }
+.fg .fg-tbd, .fg span.fg-tbd { display: block; font: italic 400 0.8125rem/1.6 "FG Spectral", Georgia, serif; color: var(--fg-text-3); }
