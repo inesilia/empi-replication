@@ -162,7 +162,7 @@ window.FG_TEXT = {
     "where": "Did emissions fall?, after the result paragraph under the chart (shown once the estimates are revealed)",
     "vars": {},
     "words": 60,
-    "text": "",
+      "text": "Emissions fall in the six years after the tax, but the estimate is imprecise: the fall is significant in some years and not in others. GDP and jobs barely move. The tax hits transport and buildings, while growth depends on broader forces, and losses in one sector can be offset elsewhere. The intervals rule out large economic losses, not small ones.",
     "outline": [
       "How the estimated effects develop over the six years after a tax change",
       "Why emissions, GDP and employment respond differently",
@@ -218,7 +218,7 @@ window.FG_TEXT = {
       "never": "never-taxing countries (16)"
     },
     "words": 52,
-    "text": "",
+    "text": "The paper’s method tracks tax changes within each country. As a check, we compared countries before and after their first carbon tax with the {never} that never had one. This measures introducing a tax, averaged over the first years, not later tax changes. GDP and jobs again show no loss; emissions show no fall.",
     "outline": [
       "Why we apply a second empirical method",
       "The comparison: countries before and after their first carbon tax, against countries that never taxed carbon",
@@ -496,7 +496,7 @@ window.FG_TEXT = {
     "where": "Our verdict, the large closing statement, first line",
     "vars": {},
     "words": 9,
-    "text": "",
+    "text": "No evidence that carbon taxes cost growth or jobs.",
     "outline": [
       "Evidence of emissions reductions in the main model",
       "How sensitive the emissions result is to other samples and specifications",
@@ -510,7 +510,7 @@ window.FG_TEXT = {
     "where": "Our verdict, the large closing statement, second line",
     "vars": {},
     "words": 10,
-    "text": "",
+    "text": "Whether, and how much, they cut emissions remains uncertain.",
     "inOutline": "verdict.closing1"
   },
   "verdict.closingNote.noLoss": {
