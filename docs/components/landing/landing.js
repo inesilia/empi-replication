@@ -74,6 +74,17 @@
 
     root.classList.add('fg-ld');
     root.innerHTML =
+      '<header class="fg-ld__masthead">' +
+        '<div class="fg-ld__meta">' +
+          'Empirical Methods · University of Zurich · HS 2026' +
+        '</div>' +
+        '<div class="fg-ld__authors">' +
+          '<span>Felicia Krönig</span>' +
+          '<span>David Preda</span>' +
+          '<span>Sylvia Sanders</span>' +
+          '<span>Katharina Wenzl</span>' +
+        '</div>' +
+      '</header>' +
       '<div class="fg-ld__top">' +
         '<div class="fg-ld__text">' +
           '<h1 class="fg-title fg-title--hero" id="' + id + '-t">' + E(T.title) + '</h1>' +
