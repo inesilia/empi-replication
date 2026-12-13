@@ -103,3 +103,59 @@
 .fg-an .fg-an__values { font-size: var(--fg-fs-note); color: var(--fg-text-3); margin: var(--fg-s3) 0 0; }
 .fg-an .fg-an__next { margin: var(--fg-s6) 0 0; }
 @media (max-width: 860px) { .fg-an .fg-an__grid { grid-template-columns: 1fr; } }
+/* ================= Editorial author header ================= */
+
+.fg-ld .fg-ld__masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0 0 .85rem;
+  border-bottom: 1px solid var(--fg-rule);
+  margin: 0 0 1.6rem;
+}
+
+.fg-ld .fg-ld__meta {
+  font: 500 .82rem/1.4 var(--fg-sans);
+  color: var(--fg-text-3);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.fg-ld .fg-ld__authors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem .45rem;
+  font: 500 1.05rem/1.4 var(--fg-sans);
+  color: var(--fg-text);
+}
+
+.fg-ld .fg-ld__authors span {
+  white-space: nowrap;
+}
+
+.fg-ld .fg-ld__authors span:not(:last-child)::after {
+  content: ' ·';
+  color: var(--fg-sun-700);
+  padding-left: .35rem;
+}
+
+/* Responsive layout for smaller screens */
+
+@media (max-width: 860px) {
+  .fg-ld .fg-ld__masthead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .5rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .fg-ld .fg-ld__authors {
+    font-size: .95rem;
+  }
+
+  .fg-ld .fg-ld__meta {
+    font-size: .75rem;
+  }
+}
